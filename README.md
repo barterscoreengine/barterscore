@@ -276,7 +276,7 @@ barterscore/
 ├── NOTICE                              # Mandatory Attribution Notice (Section 4d — Erisson Marques)
 ├── README.md                           # Canonical English documentation & SDK Reference
 ├── CHANGELOG.md                        # Keep a Changelog v1.1.0 release history
-├── CONTRIBUTING.md                     # Inbound=Outbound & 100% Maintainer Sponsorship ownership
+├── CONTRIBUTING.md                     # Apache 2.0 Inbound=Outbound contribution policy & rules
 ├── package.json                        # Zero-dependency npm package manifest & metadata
 ├── server.js                           # Native Node.js HTTP server (zero dependencies) for local review
 ├── index.js                            # Unified root UMD package entry point (@barterscoreengine/barterscore)
@@ -583,4 +583,4 @@ AuditSources.registerCustomAuditSource({
 - **License:** Distributed under the [Apache License, Version 2.0](./LICENSE) ([Official ASF Text](https://www.apache.org/licenses/LICENSE-2.0)).
 - **Attribution Notice:** Governed by the root [NOTICE](./NOTICE) file (Apache 2.0 Section 4(d)), crediting **Erisson Marques ([`https://github.com/erissontech`](https://github.com/erissontech))**.
 - **Changelog Format:** Maintained in [CHANGELOG.md](./CHANGELOG.md) following [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/).
-- **Contributions:** Governed by [CONTRIBUTING.md](./CONTRIBUTING.md) under the explicit **Inbound = Outbound** clause and 100% maintainer ownership of sponsorships and donations.
+- **Contributions:** Governed by [CONTRIBUTING.md](./CONTRIBUTING.md) under the Apache License 2.0 **Inbound = Outbound** policy.
