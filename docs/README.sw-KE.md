@@ -183,7 +183,7 @@ barterscore/
 ├── NOTICE                              # Ilani ya Lazima ya Umiliki (Kifungu 4d — Erisson Marques)
 ├── README.md                           # Nyaraka rasmi za Kiingereza na Marejeleo ya SDK
 ├── CHANGELOG.md                        # Historia ya matoleo ya Keep a Changelog v1.1.0
-├── CONTRIBUTING.md                     # Sheria ya Inbound=Outbound na umiliki wa 100% wa ufadhili
+├── CONTRIBUTING.md                     # Sera ya michango ya Inbound=Outbound (Apache 2.0)
 ├── package.json                        # Orodha ya kifurushi cha npm kisicho na utegemezi
 ├── server.js                           # Seva asilia ya HTTP ya Node.js kwa ukaguzi wa ndani
 ├── index.js                            # Kiingilio kikuu cha UMD cha kifurushi (@barterscoreengine/barterscore)
@@ -256,4 +256,7 @@ Tumia `BarterEngine.registerCustomItems([item], { mode: 'merge', strict: true })
 
 ## 8. Leseni na Utawala
 
-Mradi huu unasambazwa chini ya leseni ya [**Apache License 2.0**](../LICENSE). Kwa mujibu wa Kifungu cha 4(d) cha Apache License 2.0, nakala zote au kazi zinazotokana na mradi huu lazima zihifadhi faili ya [`NOTICE`](../NOTICE) ikimtaja mwanzilishi na mtunzaji mkuu: **Erisson Marques** ([`https://github.com/erissontech`](https://github.com/erissontech)) na hifadhi rasmi ([`https://github.com/barterscoreengine/barterscore`](https://github.com/barterscoreengine/barterscore)).
+- **Leseni:** Inasambazwa chini ya [Apache License, Version 2.0](../LICENSE) ([Maandishi Rasmi ya ASF](https://www.apache.org/licenses/LICENSE-2.0)).
+- **Ilani ya Umiliki:** Inaongozwa na faili ya [NOTICE](../NOTICE) kwenye mzizi wa mradi (Kifungu cha 4(d) cha Apache 2.0), ikimtaja mwanzilishi na mtunzaji mkuu **Erisson Marques ([`https://github.com/erissontech`](https://github.com/erissontech))**.
+- **umbizo la Rekodi ya Mabadiliko:** Inatunzwa katika [CHANGELOG.md](../CHANGELOG.md) ikifuata kiwango cha [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/).
+- **Michango:** Inaongozwa na [CONTRIBUTING.md](../CONTRIBUTING.md) chini ya sera ya Apache License 2.0 ya **Inbound = Outbound**.

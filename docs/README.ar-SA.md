@@ -183,7 +183,7 @@ barterscore/
 ├── NOTICE                              # إشعار الإسناد الإلزامي (المادة 4d — Erisson Marques)
 ├── README.md                           # الوثائق الإنجليزية الأساسية ومرجع SDK
 ├── CHANGELOG.md                        # سجل الإصدارات وفق معيار Keep a Changelog v1.1.0
-├── CONTRIBUTING.md                     # قاعدة Inbound=Outbound وملكية الرعاية بنسبة 100% للمطور الرئيسي
+├── CONTRIBUTING.md                     # سياسة المساهمة Inbound=Outbound (Apache 2.0) والقواعد
 ├── package.json                        # بيان حزمة npm عديمة الاعتماديات والبيانات الوصفية
 ├── server.js                           # خادم HTTP محلي مدمج بلغة Node.js (صفر اعتماديات) للمعاينة المحلية
 ├── index.js                            # نقطة الدخول الموحدة UMD للحزمة (@barterscoreengine/barterscore)
@@ -256,4 +256,7 @@ console.log('النقاط النهائية:', itemScore.final_score); // 16458.3
 
 ## 8. الترخيص والحوكمة
 
-يُوزّع هذا المشروع بموجب رخصة [**Apache License 2.0**](../LICENSE). وعملاً بالمادة 4(d) من رخصة Apache License 2.0، يجب أن تحتفظ جميع النسخ أو الأعمال المشتقة بملف [`NOTICE`](../NOTICE) المتضمن إسناد المؤلف والمطور الرئيسي: **Erisson Marques** ([`https://github.com/erissontech`](https://github.com/erissontech)) والرابط الرسمي للمستودع ([`https://github.com/barterscoreengine/barterscore`](https://github.com/barterscoreengine/barterscore)).
+- **الترخيص:** يُوزّع بموجب رخصة [Apache License, Version 2.0](../LICENSE) ([النص الرسمي لمؤسسة ASF](https://www.apache.org/licenses/LICENSE-2.0)).
+- **إشعار الإسناد:** يخضع لملف [NOTICE](../NOTICE) في جذر المستودع (المادة 4(d) من رخصة Apache 2.0)، مع إسناد المؤلف والمطور الرئيسي **Erisson Marques ([`https://github.com/erissontech`](https://github.com/erissontech))**.
+- **سجل التغييرات:** يُحفظ في ملف [CHANGELOG.md](../CHANGELOG.md) وفق معيار [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/).
+- **المساهمات:** تخضع لملف [CONTRIBUTING.md](../CONTRIBUTING.md) بموجب سياسة **Inbound = Outbound** لرخصة Apache License 2.0.

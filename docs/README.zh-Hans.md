@@ -277,7 +277,7 @@ barterscore/
 ├── NOTICE                              # 强制署名声明文件（第 4d 条款 — Erisson Marques）
 ├── README.md                           # 英文主文档与 SDK 接口参考手册
 ├── CHANGELOG.md                        # 遵循 Keep a Changelog v1.1.0 规范的版本变更记录
-├── CONTRIBUTING.md                     # Inbound=Outbound 协议与项目维护者 100% 赞助所有权声明
+├── CONTRIBUTING.md                     # Apache 2.0 Inbound=Outbound 贡献策略与规范
 ├── package.json                        # 零依赖 npm 包元数据与规范清单
 ├── server.js                           # 原生 Node.js 本地极简 HTTP 服务器（零外部依赖）
 ├── index.js                            # 统一根目录 UMD 模块包入口 (@barterscoreengine/barterscore)
@@ -583,4 +583,4 @@ AuditSources.registerCustomAuditSource({
 - **开源许可：** 本项目基于 [Apache License, Version 2.0](../LICENSE)（[ASF 官方文本](https://www.apache.org/licenses/LICENSE-2.0)）授权发布。
 - **法定署名通知：** 遵循项目根目录下的 [NOTICE](../NOTICE) 文件（Apache 2.0 第 4(d) 条），署名归属于作者兼维护者 **Erisson Marques ([`https://github.com/erissontech`](https://github.com/erissontech))**。
 - **变更日志规范：** 维护于 [CHANGELOG.md](../CHANGELOG.md)，遵循 [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/) 标准。
-- **贡献者准则：** 详见 [CONTRIBUTING.md](../CONTRIBUTING.md)，包含明确的 **Inbound = Outbound（入站即出站）** 授权条款，以及项目所有赞助与捐赠收入 100% 归核心维护者独立所有的免责声明。
+- **贡献者准则：** 详见 [CONTRIBUTING.md](../CONTRIBUTING.md)，遵循 Apache License 2.0 的 **Inbound = Outbound（入站即出站）** 授权策略。

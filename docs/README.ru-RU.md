@@ -212,7 +212,7 @@ barterscore/
 ├── NOTICE                              # Обязательное уведомление об авторстве (Раздел 4d — Erisson Marques)
 ├── README.md                           # Каноническая документация на английском языке и справочник SDK
 ├── CHANGELOG.md                        # История релизов по стандарту Keep a Changelog v1.1.0
-├── CONTRIBUTING.md                     # Правило Inbound=Outbound и 100% принадлежность спонсорской поддержки
+├── CONTRIBUTING.md                     # Политика вклада Inbound=Outbound (Apache 2.0) и правила
 ├── package.json                        # Манифест npm-пакета без зависимостей и метаданные
 ├── server.js                           # Нативный HTTP-сервер Node.js (ноль зависимостей) для локального обзора
 ├── index.js                            # Единая корневая UMD-точка входа пакета (@barterscoreengine/barterscore)
@@ -412,4 +412,4 @@ AuditSources.registerCustomAuditSource({
 - **Лицензия:** Распространяется под лицензией [Apache License, Version 2.0](../LICENSE) ([Официальный текст ASF](https://www.apache.org/licenses/LICENSE-2.0)).
 - **Уведомление об авторстве:** Регулируется корневым файлом [NOTICE](../NOTICE) (Раздел 4(d) Apache 2.0), закрепляющим авторство за **Erisson Marques ([`https://github.com/erissontech`](https://github.com/erissontech))**.
 - **Журнал изменений:** Ведется в файле [CHANGELOG.md](../CHANGELOG.md) в соответствии со стандартом [Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/).
-- **Вклад в проект:** Регулируется файлом [CONTRIBUTING.md](../CONTRIBUTING.md), включая правило **Inbound = Outbound** и 100% исключительное право основного мейнтейнера на получение спонсорской поддержки и пожертвований.
+- **Вклад в проект:** Регулируется файлом [CONTRIBUTING.md](../CONTRIBUTING.md) в соответствии с политикой **Inbound = Outbound** лицензии Apache License 2.0.
