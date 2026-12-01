@@ -119,27 +119,18 @@
       validator_items_loaded: 'Bidhaa na Huduma Rasmi Zilizopakiwa',
       validator_warnings: 'Maonyo',
       validator_errors: 'Hitilafu',
-      status_valid_dataset: 'Ukaguzi wa Muundo (Schema): Umeidhinishwa 100%',
-      status_invalid_dataset: 'Ukaguzi wa Muundo: Hitilafu Zimegunduliwa kwenye Data',
       label_language: 'Lugha ya Kiolesura na Orodha (BCP 47)',
       label_language_hint: 'Mlolongo wa Mbadala: Lugha Iliyochaguliwa → en-US → Kitambulisho cha Kiufundi',
       label_scenario: 'Awamu ya Muktadha wa Dharura (MEC)',
-      label_search: 'Chuja kwa jina la bidhaa, kitambulisho cha kiufundi au lebo...',
-      label_category_filter: 'Chuja kwa Kundi',
-      option_all_categories: 'Makundi Yote (Bidhaa na Huduma 128)',
       btn_print_manual: 'Chapisha Mwongozo wa Karatasi (A4)',
-      btn_reset_defaults: 'Rejesha Mipangilio ya Awali',
       sim_title: 'Kiigaji cha Mbadilishano wa Pande Mbili na Mgawanyiko wa Vipimo',
       sim_subtitle:
         'Hukokotoa uwiano kamili wa ubadilishaji, uchakavu wa muda wa matumizi na tahadhari za chenji kwa bidhaa zisizogawanyika.',
       sim_offer_header: 'Bidhaa Unayotoa (Hesabu Yako)',
       sim_request_header: 'Bidhaa Unayoomba (Upande wa Pili)',
       sim_select_item: 'Chagua Bidhaa au Huduma Rasmi',
-      sim_label_item: 'Chagua Bidhaa au Huduma Rasmi',
       sim_quantity: 'Idadi Unayotoa (Vipimo vya Msingi)',
-      sim_label_quantity: 'Idadi Unayotoa (Vipimo vya Msingi)',
       sim_lifecycle_remaining: 'Siku Zilizosalia za Matumizi (Muda Halisi)',
-      sim_label_lifecycle: 'Siku Zilizosalia za Matumizi (Muda Halisi)',
       sim_lifecycle_nominal_hint: 'Muda rasmi wa kuhifadhi bidhaa mpya:',
       sim_service_durability_label: 'Uimara wa Matokeo ya Huduma (Siku)',
       sim_service_durability_hint:
@@ -148,31 +139,19 @@
       sim_hint_unit_value: 'Thamani ya Kipimo kwa Sasa:',
       sim_hint_depreciation: 'Upungufu wa muda wa kuhifadhi:',
       sim_hint_service_depreciation: 'Upungufu wa huduma ya muda:',
-      sim_btn_swap: 'Badilisha Upande (⇄)',
       sim_summary_title: 'Muhtasari wa Moja kwa Moja wa Makabidhiano ya Mbadilishano',
       sim_summary_deliver: 'Unakabidhi (Ofa Yako):',
       sim_summary_receive: 'Unapokea (Makabidhiano Yanayopendekezwa):',
-      sim_summary_you_deliver: 'Unakabidhi (Ofa Yako)',
-      sim_summary_you_receive: 'Unapokea (Makabidhiano Yanayopendekezwa)',
       sim_result_header: 'Uwiano wa Mbadilishano na Makabidhiano Yaliyokokotolewa',
       sim_exchange_rate: 'Uwiano wa Kipimo (1 Unachotoa : X Unavyopokea)',
-      sim_result_rate: 'Uwiano wa Kipimo (1 Unachotoa : X Unavyopokea)',
       sim_offer_total_score: 'Thamani ya Jumla Unayotoa (Unakabidhi)',
-      sim_result_offer_total: 'Thamani ya Jumla Unayotoa (Unakabidhi)',
       sim_request_unit_score: 'Thamani ya Kipimo 1 (Bidhaa Unayoomba)',
-      sim_result_request_unit: 'Thamani ya Kipimo 1 (Bidhaa Unayoomba)',
       sim_exact_quantity: 'Kiasi Halisi cha Kupokea (Bidhaa Unayoomba)',
-      sim_result_exact_qty: 'Kiasi Halisi cha Kimahesabu (Bidhaa Unayoomba)',
       sim_recommended_quantity: 'Kiasi Kinachopendekezwa Kupokea (Bidhaa Unayoomba)',
-      sim_result_recommended_qty: 'Kiasi Kinachopendekezwa Kupokea (Bidhaa Unayoomba)',
       sim_sub_units_equivalent: 'Jumla ya Vipimo Vidogo vya Kupokea (Bidhaa Unayoomba)',
-      sim_result_sub_units: 'Jumla ya Vipimo Vidogo vya Kupokea (Bidhaa Unayoomba)',
       sim_imbalance_balanced: 'Makabidhiano Yaliyosawazishwa: Hakuna hasara ya kutogawanyika.',
       sim_imbalance_surplus: 'WEWE UNADAIWA CHENJI NA UPANDE WA PILI (Ziada ya Kutogawanyika Uliyopokea)',
       sim_imbalance_deficit: 'UPANDE WA PILI UNAWAJIBIKA KUKUPA CHENJI (Salio la Kutogawanyika Unalodai)',
-      sim_Alert_balanced: 'Mbadilishano Uko Sawa Kimahesabu (Hakuna Hasara ya Kukadiria)',
-      sim_alert_surplus: 'Ziada kwa Kutogawanyika — UNADAIWA CHENJI NA UPANDE WA PILI',
-      sim_alert_deficit: 'Upungufu kwa Kutogawanyika — UPANDE WA PILI UNAWAJIBIKA KUKUPA CHENJI',
       sim_msg_balanced:
         'Mbadilishano uko sawa kimahesabu: kupokea vipimo {rec} ({sub} {measure}) vya "{item}" kunalingana na thamani ya ofa yako bila hasara ya kutogawanyika.',
       sim_msg_surplus_indivisible:
@@ -189,21 +168,13 @@
         'Chenji Ambayo UPANDE WA PILI Unapaswa Kukulipa WEWE (Chagua chaguo 1 hapa chini ili upokee {delta} pts):',
       sim_change_all_toggle:
         'Onyesha chaguzi zote {count} za chenji zinazowezekana kwenye orodha ({div} zinazogawanyika kwa g/ml/un + {indiv} vipimo vidogo kamili)',
-      sim_change_Select_all:
-        'Onyesha Bidhaa Zote {count} za Orodha Zinazofaa Kama Chenji kwa Tofauti Hii (Kwa Kundi)',
-      sim_change_packs_unit: 'vifurushi/vipimo',
       table_title: 'Jedwali Kamili la Thamani za Mbadilishano wa Orodha Rasmi (Bidhaa na Huduma 128)',
       table_search_placeholder: 'Chuja kwa jina la bidhaa, kitambulisho cha kiufundi au lebo...',
       table_filter_all_categories: 'Makundi Yote 9 Rasmi',
-      col_index: '#',
       col_item: 'Jina la Kiufundi la Bidhaa na Maelezo',
       col_unit: 'Kipimo cha Msingi na Mgawanyiko',
-      col_category: 'Kundi',
-      col_divisible: 'Mgawanyiko',
       col_energy: 'Nishati / EEB (E)',
       col_mass_vol: 'Uzito / Ujazo (P / Vol)',
-      col_nutritional_idx: 'IN',
-      col_burden: 'P + Vol (kg / L)',
       col_lifecycle: 'Muda wa Kuhifadhi / Uimara (V)',
       col_in: 'Faharasa ya Lishe (IN)',
       col_base_score: 'Alama ya Msingi',
@@ -216,16 +187,8 @@
       unit_indivisible: 'Haigawanyiki',
       unit_food: 'Chakula cha Kalori',
       unit_non_food: 'Kifaa / Si Chakula',
-      badge_food: 'Chakula (kcal)',
-      badge_non_food: 'Si Chakula (EEB)',
-      badge_divisible: 'Inagawanyika',
-      badge_indivisible: 'Haigawanyiki (Kamili)',
-      unit_days: 'siku',
-      unit_points: 'pts',
       print_header_note:
         'MWONGOZO WA MAREJEO YA MBADILISHANO BILA MTANDAO (MIKTADHA YOTE 3 YA DHARURA) — BARTERSCORE ENGINE v1.1.0',
-      print_header_notice:
-        'MWONGOZO WA MBADILISHANO BILA MTANDAO — BARTERSCORE ENGINE v1.1.0 (APACHE 2.0) — REJEA YA KIFIZIKIA NA KISAYANSI',
       print_guide_title:
         'MWONGOZO KAMILI WA UENDESHAJI WA KARATASI (BILA UMEME) NA JEDWALI LA CHENJI NDOGONDOGO',
       print_step1_title: '1. Kokotoa Salio Lako (Alama Unazokabidhi)',
@@ -240,12 +203,6 @@
       print_step4_title: '4. Marekebisho ya Muda wa Matumizi (Kanuni ya Bidhaa Zinazokaribia Kuisha)',
       print_step4_body:
         'Ikiwa bidhaa inakaribia kuisha muda wake: >siku 90 = 100% ya alama; siku 31–90 = 75% (−25%); siku 8–30 = 50% (punguza thamani nusu); siku 1–7 = 25% (−75%); siku 0 (imeharibika) = 0 pts.',
-      print_step5_title: '5. Maana ya Kifizikia ya Alama 1 ya BarterScore (1 pt) na Udhibiti wa Kipimo (ε = 0.1)',
-      print_step5_body:
-        '• Alama 1 (1.00 pt) = Kilokalori 1 Halisi ya Kuokoa Maisha (E × IN = 1) kwa kila kipimo cha Mzigo wa Uzito na Ujazo (P + Vol + 0.1 = 1.0) kwa Muongo 1 wa Kilogarithimu wa Muda wa Matumizi (V = siku 9 → log10(10) = 1.0).\n• Udhibiti ε = 0.1: Kuongeza 0.1 kwenye (P + Vol + 0.1) huzuia mgawanyiko kwa sifuri kwa vitu vidogo vya 1 g (0.001 kg), na kuweka ukomo wa faida ya kubebeka hadi ~9.8x.',
-      print_step6_title: '6. Vyanzo Rasmi vya Kisayansi na Kanuni ya Utatu Usiobadilika Bila Mtandao',
-      print_step6_body:
-        '• Kila bidhaa imefungamanishwa na msimbo rasmi wa kudumu (USDA FDC ID 169756 Mchele / 173734 Maharagwe, FAO KFCT / KEBS, WHO EML 23rd ATC J01CA04, KEML Kenya, WHO ORS 245 mOsm/L, WHO GDWQ NaDCC 67mg/20L, Sphere WASH 2.1 15L/siku, IEC 60086, LBMA 999).\n• Nakala kamili ya data imehifadhiwa ndani ya audit_sources/OFFLINE_AUDIT_DOSSIER.md kwa ajili ya ukaguzi wa 100% bila intaneti.',
       print_scenarios_box_title: 'Jinsi ya Kutumia Safu Wima 3 za Muktadha Sambamba (Safu 8, 9 na 10)',
       print_scenarios_box_body:
         '• Safu 8 — Msingi Halisi (1.0x MEC): Thamani ya ndani ya kifizikia na lishe (ScoreBase) bila vizidisho vya dharura. • Safu 9 — Mporomoko Mkali wa Kijamii: Awamu ya kuokoa maisha; maji safi/usafishaji (hadi 4.32x), antibiotiki, matibabu ya majeraha na vyakula vilivyo tayari kuliwa vinapanda kileleni, huku madini ya thamani yakishuka hadi 0.01x. • Safu 10 — Ujenzi Mpya wa Kiuchumi: Awamu ya kufufua uchumi; zana za chuma imara, mbegu za asili, vifaa vya jua/redio na madini ya thamani (5.00x) vinaongoza.',
@@ -259,16 +216,7 @@
       print_checklist_box_body:
         '• Vifaa Vinavyohitajika: Jedwali Lililochapishwa la A4, Rula Iliyonyooka, Kikokotoo cha Mfukoni (au kalamu/karatasi), na Mizani ya Jikoni ya 1 g / Kipimo cha Ujazo cha 1 ml. • Kanuni za Usalama: 1) Kataa mifuko iliyotoboka, makopo yaliyovimba/yenye kutu, au vifungashio vya dawa vilivyopasuka (0 pts); 2) Hakikisha pande zote mbili zinasoma kutoka safu wima moja ya muktadha; 3) Tumia punguzo la nusu thamani (<siku 30) kabla ya kuzidisha idadi; 4) Daima fidia chenji kwa g/ml/un.',
       print_change_table_title:
-        'Jedwali la Haraka la Chenji Ndogondogo — Miktadha Yote 3 ya Dharura (Safu 8 Msingi | Safu 9 Mporomoko | Safu 10 Ujenzi)',
-      print_lookup_title:
-        'JEDWALI LA MAREJEO YA HARAKA YA CHENJI NDOGONDOGO (KWA BIDHAA ZISIZOGAWANYIKA — SAFU WIMA 3 ZA MUKTADHA)',
-      print_lookup_col_item: 'Bidhaa ya Chenji (Sarafu ya Kugawanyika / Kipimo Kidogo)',
-      print_lookup_col_pack: 'Kifurushi Kamili',
-      print_lookup_col_sub: 'Kipimo cha Chenji',
-      print_lookup_col_s1: '1. Msingi Halisi (1.0x)',
-      print_lookup_col_s2: '2. Mporomoko Mkali',
-      print_lookup_col_s3: '3. Ujenzi Mpya',
-      print_lookup_col_formula: 'Jinsi ya Kupima Chenji Halisi'
+        'Jedwali la Haraka la Chenji Ndogondogo — Miktadha Yote 3 ya Dharura (Safu 8 Msingi | Safu 9 Mporomoko | Safu 10 Ujenzi)'
     },
 
     items: {
