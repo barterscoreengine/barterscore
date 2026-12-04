@@ -48,17 +48,17 @@ $$\text{Unidades Exactas a Recibir} = \frac{\text{Total de Puntos Ofrecidos}}{\t
 ---
 
 ### Ejemplo Práctico Resuelto (Papel y Calculadora de Bolsillo — Valores 100% Auditados en el Motor)
-Supongamos que opera en la **Columna 9 — Colapso Civil Agudo (`acute_collapse`)** y desea intercambiar **50 paquetes de `[N01]` Leche Entera en Polvo Instantánea (`milk_powder_whole_400g`, `400 g` cada uno)** por **`[T01]` Alicate Multiherramienta Plegable de Acero Inoxidable Templado (`multitool_pliers_stainless_folding_unit`, `1 un`, Indivisible)**:
+Supongamos que opera en la **Columna 9 — Colapso Civil Agudo (`acute_collapse`)** y desea intercambiar **50 paquetes de `[F10]` Leche Entera en Polvo Instantánea (`milk_powder_whole_400g`, `400 g` cada uno)** por **`[T02]` Alicate Multiherramienta Plegable de Acero Inoxidable Templado (`multitool_pliers_stainless_folding_unit`, `1 un`, Indivisible)**:
 
 1. **Paso 1 (Su Crédito):**
-   - Score impreso en la Columna Colapso Agudo de `[N01] milk_powder_whole_400g` (*Leche Entera en Polvo, Paquete 400 g*) = `33.564,72 pts` por paquete (`MEC 2,36x`).
+   - Score impreso en la Columna Colapso Agudo de `[F10] milk_powder_whole_400g` (*Leche Entera en Polvo, Paquete 400 g*) = `33.564,72 pts` por paquete (`MEC 2,36x`).
    - Multiplique por `50` paquetes: $33.564,72 \times 50 = \mathbf{1.678.236,00\text{ pts}}$.
 2. **Paso 2 (Valor del Artículo Deseado):**
-   - Score impreso en la Columna Colapso Agudo de `[T01] multitool_pliers_stainless_folding_unit` (*Alicate Multiherramienta Plegable de Acero Inoxidable, 1 un*) = `672.683,44 pts` por unidad (`MEC 1,10x`).
+   - Score impreso en la Columna Colapso Agudo de `[T02] multitool_pliers_stainless_folding_unit` (*Alicate Multiherramienta Plegable de Acero Inoxidable, 1 un*) = `672.683,44 pts` por unidad (`MEC 1,10x`).
 3. **Paso 3 (División y Liquidación con Cambio Exacto):**
    - Divida el Total Ofrecido entre el Score del Alicate: $1.678.236,00 \div 672.683,44 = \mathbf{2,495\text{ unidades}}$.
    - Dado que un alicate de acero es **Indivisible (`Indivisible · 1 un`)**, no es posible fraccionar `0,495` de una herramienta sin destruirla.
-   - Usted recibe **2 unidades enteras del `[T01]` Alicate Multiherramienta** ($2 \times 672.683,44 = 1.345.366,88\text{ pts}$).
+   - Usted recibe **2 unidades enteras del `[T02]` Alicate Multiherramienta** ($2 \times 672.683,44 = 1.345.366,88\text{ pts}$).
    - **Saldo de Cambio a Su Favor:** $1.678.236,00 - 1.345.366,88 = \mathbf{332.869,12\text{ pts}}$.
    - Divida `332.869,12 pts` entre la tasa de `1 g` de `[C01]` *Sal Refinada Yodada* en Colapso Agudo (`salt_sodium_chloride_iodized_1000g` = `158,935 pts/g`) para exigir **`2.094 g` de `[C01]` Sal Refinada Yodada** (o divida entre el `[C02]` *Azúcar Cristal* `sugar_sucrose_crystal_1000g` a `15,525 pts/g` = **`21.440 g` de `[C02]` Azúcar Cristal**) como cambio, cerrando el intercambio con **0% de pérdida de valor**.
 
@@ -118,9 +118,9 @@ Dado que la **Tabla General de Cotizaciones** impresa muestra los 3 escenarios e
 | **`[C01]` Sal Refinada Yodada** (`salt_sodium_chloride_iodized_1000g`) | **`39,9 \| 158,9 \| 78,1`** | `399 \| 1589 \| 781` | `1994 \| 7947 \| 3904` | `3989 \| 15893 \| 7808` | `9972 \| 39734 \| 19519` | `19943 \| 79467 \| 39039` | `39886 \| 158935 \| 78077` |
 | **`[C02]` Azúcar Blanco Cristal** (`sugar_sucrose_crystal_1000g`) | **`5,6 \| 15,5 \| 14,4`** | `56,4 \| 155 \| 144` | `282 \| 776 \| 718` | `564 \| 1553 \| 1436` | `1411 \| 3881 \| 3590` | `2821 \| 7763 \| 7180` | `5643 \| 15525 \| 14360` |
 | **`[F01]` Arroz Blanco Pulido Crudo** (`rice_white_polished_raw_1000g`) | **`5,4 \| 8,8 \| 6,3`** | `54,5 \| 88,5 \| 62,6` | `272 \| 442 \| 313` | `545 \| 885 \| 626` | `1361 \| 2212 \| 1566` | `2723 \| 4425 \| 3131` | `5446 \| 8849 \| 6263` |
-| **`[W01]` Agua Potable Precintada** (`water_potable_sealed_1000ml`) | **`5,7 \| 16,5 \| 6,5`** | `56,8 \| 165 \| 65,3` | `284 \| 823 \| 326` | `568 \| 1646 \| 653` | `1419 \| 4115 \| 1632` | `2838 \| 8229 \| 3263` | `5675 \| 16458 \| 6527` |
+| **`[F20]` Agua Potable Precintada** (`water_potable_sealed_1000ml`) | **`5,7 \| 16,5 \| 6,5`** | `56,8 \| 165 \| 65,3` | `284 \| 823 \| 326` | `568 \| 1646 \| 653` | `1419 \| 4115 \| 1632` | `2838 \| 8229 \| 3263` | `5675 \| 16458 \| 6527` |
 | **`[H01]` Etanol Antiséptico 70%** (`ethanol_antiseptic_70pct_100ml`) | **`984 \| 5305 \| 1082`** | `9835 \| 53050 \| 10819` | `49175 \| 265250 \| 54093` | `98350 \| 530500 \| 108185` | `245875 \| 1326250 \| 270463` | `491750 \| 2652500 \| 540925` | `983500 \| 5305001 \| 1081850` |
-| **`[M04]` Paracetamol 500 mg Comprimido** (`paracetamol_500mg_tablet`) | **`1 un: 108151 \| 204406 \| 129781`** | `2 un: 216302 \| 408811 \| 259563` | `3 un: 324453 \| 613217 \| 389344` | `5 un: 540756 \| 1022028 \| 648907` | `10 un: 1081512 \| 2044057 \| 1297814` | — | — |
+| **`[M05]` Paracetamol 500 mg Comprimido** (`paracetamol_500mg_tablet`) | **`1 un: 108151 \| 204406 \| 129781`** | `2 un: 216302 \| 408811 \| 259563` | `3 un: 324453 \| 613217 \| 389344` | `5 un: 540756 \| 1022028 \| 648907` | `10 un: 1081512 \| 2044057 \| 1297814` | — | — |
 | **`[W02]` Comprimido NaDCC 67 mg (Agua)** (`water_purification_nadcc_tablet_unit`) | **`1 un: 199818 \| 863214 \| 219800`** | `2 un: 399636 \| 1726428 \| 439600` | `3 un: 599454 \| 2589642 \| 659400` | `5 un: 999090 \| 4316071 \| 1098999` | `10 un: 1998181 \| 8632141 \| 2197999` | — | — |
 
 ---

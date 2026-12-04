@@ -105,9 +105,9 @@ No government agency publishes a digestive kilocalorie (`kcal`) value for a tour
 
 ---
 
-## 3. Complete 100-Item Scientific & Regulatory Traceability Matrix (`001` to `100`)
+## 3. Complete 128-Item Scientific & Regulatory Traceability Matrix (`001` to `128`)
 
-Every item in `data/items_core.js` is audited below with its permanent regulatory/scientific identifier (USDA FoodData Central `FDC ID`, TBCA/TACO code, Codex Alimentarius standard, WHO `ATC` / `EML 23rd List` code, `WHO/FCH/CAH`, `Sphere WASH 2.1`, `IEC`, `NIOSH`, or `LBMA`) and its exact offline snapshot metrics.
+Every item in `data/items_core.js` is audited below with its permanent regulatory/scientific identifier (USDA FoodData Central `FDC ID`, TBCA/TACO code, Codex Alimentarius standard, WHO `ATC` / `EML 23rd List` code, `WHO/FCH/CAH`, `Sphere WASH 2.1`, `IEC`, `NIOSH`, `LBMA`, `WHO IMEESC/IMPAC`, `IEEE 802.11s/ISO-27037/IPC-7711/IEC-61131-3`, `UNESCO ISCED/ISO-17100`, `ILO ISCO-08`, or `ISO 8996`) and its exact offline snapshot metrics.
 
 ### 3.1. Category 1: `cat_staple_foods` (Items `001` to `020`)
 
