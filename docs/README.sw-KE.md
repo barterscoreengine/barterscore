@@ -231,6 +231,13 @@ barterscore/
 
 ## 6. Mwongozo wa Kuunganisha kwa Wasanidi Programu na Marejeleo ya API
 
+```bash
+npm install github:barterscoreengine/barterscore
+# Ili kufunga kwenye Toleo / Lebo maalum (badilisha vX.Y.Z na lebo ya toleo unalotaka):
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
+# Au kwa nakala ya nje ya mtandao: git clone https://github.com/barterscoreengine/barterscore.git
+```
+
 ```javascript
 import { BarterEngine, Validator, ItemsCore, Locales, AuditSources } from '@barterscoreengine/barterscore';
 

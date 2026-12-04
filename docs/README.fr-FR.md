@@ -359,6 +359,8 @@ Installez directement depuis le dépôt officiel sur GitHub ([`https://github.co
 
 ```bash
 npm install github:barterscoreengine/barterscore
+# Pour verrouiller une Release / Tag spécifique (remplacez vX.Y.Z par le tag souhaité) :
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
 # Ou pour un usage local/embarqué : git clone https://github.com/barterscoreengine/barterscore.git
 ```
 

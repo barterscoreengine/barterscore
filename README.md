@@ -359,6 +359,8 @@ Install directly from the official GitHub repository ([`https://github.com/barte
 
 ```bash
 npm install github:barterscoreengine/barterscore
+# To pin a specific Release / Tag (replace vX.Y.Z with the desired release tag):
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
 # Or for offline/embedded clones: git clone https://github.com/barterscoreengine/barterscore.git
 ```
 

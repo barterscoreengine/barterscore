@@ -231,6 +231,13 @@ barterscore/
 
 ## 6. دليل تكامل المطورين ومرجع واجهة البرمجة (API)
 
+```bash
+npm install github:barterscoreengine/barterscore
+# لتثبيت إصدار محدد عبر Release / Tag (استبدل vX.Y.Z بوسم الإصدار المطلوب):
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
+# أو للنسخ المحلي دون اتصال: git clone https://github.com/barterscoreengine/barterscore.git
+```
+
 ```javascript
 import { BarterEngine, Validator, ItemsCore, Locales, AuditSources } from '@barterscoreengine/barterscore';
 

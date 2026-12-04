@@ -294,6 +294,8 @@ barterscore/
 
 ```bash
 npm install github:barterscoreengine/barterscore
+# Для фиксации конкретной версии Release / Tag (замените vX.Y.Z на нужный тег релиза):
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
 # Или для автономного использования: git clone https://github.com/barterscoreengine/barterscore.git
 ```
 

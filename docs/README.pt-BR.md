@@ -360,6 +360,8 @@ Instale diretamente do repositório oficial no GitHub ([`https://github.com/bart
 
 ```bash
 npm install github:barterscoreengine/barterscore
+# Para travar em uma Release / Tag específica (substitua vX.Y.Z pela tag desejada):
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
 # Ou para uso local/embarcado: git clone https://github.com/barterscoreengine/barterscore.git
 ```
 

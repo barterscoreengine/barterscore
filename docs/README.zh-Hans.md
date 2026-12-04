@@ -360,6 +360,8 @@ barterscore/
 
 ```bash
 npm install github:barterscoreengine/barterscore
+# 如需锁定特定 Release / Tag 版本（请将 vX.Y.Z 替换为目标发布标签）：
+# npm install github:barterscoreengine/barterscore#vX.Y.Z
 # 或克隆至本地用于离线/嵌入式集成：git clone https://github.com/barterscoreengine/barterscore.git
 ```
 
