@@ -1,12 +1,13 @@
 /**
  * @fileoverview BarterScore Engine - Spanish (Spain / International) Technical Localization (es-ES)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
- * Terminología técnica comercial, alimentaria y farmacéutica regulada conforme a:
- * - Denominación Oficial Española (DOE / AEMPS), Real Farmacopea Española y DCI (OMS)
- * - Código Alimentario Español (CAE) y Codex Alimentarius (FAO/OMS)
- * - Normas UNE-EN / IEC para baterías, equipos de protección individual (FFP2) y herramientas
+ * Regulated commercial, nutritional, and pharmaceutical terminology aligned with:
+ * - Denominacion Oficial Espanola (DOE / AEMPS), Royal Spanish Pharmacopoeia, and WHO INN (DCI)
+ * - Spanish Food Code (CAE) and Codex Alimentarius (FAO/WHO)
+ * - UNE-EN / IEC standards for batteries, personal protective equipment (FFP2), and field tools
  *
  * Compatible with offline local file:// protocol (window.BarterCore.Locales['es-ES']),
  * CommonJS (Node.js), and ES Module environments.

@@ -1,5 +1,6 @@
 /**
  * @fileoverview BarterScore Engine - English (United States) Technical Localization (en-US)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *

@@ -1,12 +1,13 @@
 /**
  * @fileoverview BarterScore Engine - Portuguese (Brazil) Technical Localization (pt-BR)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
- * Terminologia técnica comercial, nutricional e farmacêutica oficial do Brasil seguindo:
- * - Denominação Comum Brasileira (DCB / ANVISA) e Farmacopeia Brasileira para fármacos
- * - Tabela Brasileira de Composição de Alimentos (TBCA/USP e TACO/UNICAMP) e padrões MAPA/ANVISA para alimentos
- * - Normas ABNT / IEC para componentes elétricos, EPIs (CA/PFF2) e ferramentas
+ * Official Brazilian commercial, nutritional, and pharmaceutical terminology following:
+ * - Denominacao Comum Brasileira (DCB / ANVISA) and Brazilian Pharmacopoeia for pharmaceuticals
+ * - Brazilian Food Composition Tables (TBCA/USP and TACO/UNICAMP) and MAPA/ANVISA standards for foods
+ * - ABNT / IEC standards for electrical components, PPE (CA/PFF2), and field tools
  *
  * Compatible with offline local file:// protocol (window.BarterCore.Locales['pt-BR']),
  * CommonJS (Node.js), and ES Module environments.

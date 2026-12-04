@@ -1,12 +1,13 @@
 /**
  * @fileoverview BarterScore Engine - Simplified Chinese (Mainland China) Technical Localization (zh-Hans)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
- * 严格遵循中国大陆法定标准与商业流通规范的专业术语本地化：
- * - 药品名称严格采用《中华人民共和国药典》(ChP) 及国家药监局 (NMPA) 中国药品通用名称 (CADN) 与世界卫生组织 INN 标准
- * - 食品与营养分类严格采用《中国食物成分表》与食品安全国家标准 (GB) 商业包装规范
- * - 电池、防护用品与工具采用国家标准 (GB/T、GB 19083、GB 2626) 与 IEC 标准术语
+ * Regulated commercial, nutritional, and pharmacological terminology aligned with:
+ * - Pharmacopoeia of the People's Republic of China (ChP), NMPA Chinese Approved Drug Names (CADN), and WHO INN
+ * - China Food Composition Tables and Guobiao (GB) National Food Safety Standards
+ * - National Standards (GB/T, GB 19083, GB 2626) and IEC standards for batteries, PPE, and field tools
  *
  * Compatible with offline local file:// protocol (window.BarterCore.Locales['zh-Hans']),
  * CommonJS (Node.js), and ES Module environments.
@@ -353,7 +354,7 @@
         description: '高流通性硬通货酒类，可用于中草药有效成分浸提、创面应急清洁及御寒慰藉。'
       },
 
-      // 4. cat_pharma_essential (15 - 严格采用《中华人民共和国药典》通用名)
+      // 4. cat_pharma_essential (15)
       amoxicillin_500mg_capsule: {
         name: '阿莫西林胶囊 0.5 g (500 mg 按 C16H19N3O5S 计，1 粒铝塑泡罩装)',
         description: '《中国药典》收载广谱半合成青霉素类β-内酰胺抗生素，用于敏感菌所致呼吸道、耳鼻喉、泌尿道及软组织感染。'

@@ -1,11 +1,12 @@
 /**
  * @fileoverview BarterScore Engine - Arabic (Saudi Arabia / International) Technical Localization (ar-SA)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
  * Authentic regulatory, commercial, and scientific terminology following:
- * - WHO International Nonproprietary Names (INN - الأسماء الدولية غير مسجلة الملكية) & SFDA (الهيئة العامة للغذاء والدواء) for pharmaceuticals
- * - SASO / GSO (هيئة التقييس لدول مجلس التعاون), FAO Near East Food Composition Tables & Codex Alimentarius (الدستور الغذائي) for foods
+ * - WHO International Nonproprietary Names (INN) & SFDA (Saudi Food and Drug Authority) for pharmaceuticals
+ * - SASO / GSO (Gulf Standardization Organization), FAO Near East Food Composition Tables & Codex Alimentarius for foods
  * - SASO / IEC 60086-2 & IEC 61960-3 nomenclature for batteries, respirators (N95/FFP2), and electrical components
  *
  * Compatible with offline local file:// protocol (window.BarterCore.Locales['ar-SA']),

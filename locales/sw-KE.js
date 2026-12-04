@@ -1,12 +1,13 @@
 /**
  * @fileoverview BarterScore Engine - Swahili (Kenya / East Africa) Localization Pack (sw-KE)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
  * Official IETF BCP 47 Locale: sw-KE
  * Nomenclature Standards:
- * - Pharmaceuticals: WHO INN / Kenya Essential Medicines List (KEML — Ministry of Health) & Pharmacy and Poisons Board (PPB)
- * - Foods & Nutrition: Kenya Food Composition Tables (KFCT — FAO/MoH), KEBS / East African Standards (EAS) & Codex Alimentarius
+ * - Pharmaceuticals: WHO INN / Kenya Essential Medicines List (KEML - Ministry of Health) & Pharmacy and Poisons Board (PPB)
+ * - Foods & Nutrition: Kenya Food Composition Tables (KFCT - FAO/MoH), KEBS / East African Standards (EAS) & Codex Alimentarius
  * - Batteries & Respirators: KEBS / IEC 60086-2 (LR6, LR03), IEC 61960-3 (INR18650), NIOSH N95 / EN 149 FFP2
  *
  * UMD Loader compatible with local file:// protocol (window.BarterCore.Locales['sw-KE'])
@@ -23,6 +24,13 @@
     root.BarterCore = root.BarterCore || {};
     root.BarterCore.Locales = root.BarterCore.Locales || {};
     root.BarterCore.Locales['sw-KE'] = localePack;
+
+    if (
+      root.BarterCore.BarterEngine &&
+      typeof root.BarterCore.BarterEngine.registerLocale === 'function'
+    ) {
+      root.BarterCore.BarterEngine.registerLocale('sw-KE', localePack);
+    }
   }
 
   // 2. Support CommonJS / Node.js environments
@@ -35,13 +43,10 @@
   var SW_KE_LOCALE = {
     meta: {
       code: 'sw-KE',
-      locale: 'sw-KE',
       name: 'Swahili (Kenya / East Africa)',
       native_name: 'Kiswahili (Kenya)',
-      language_name: 'Kiswahili (Kenya / Afrika Mashariki)',
       direction: 'ltr',
-      standard: 'WHO INN / KEML-PPB Kenya / FAO KFCT / KEBS-EAS / IEC / Codex Alimentarius',
-      nomenclature_standard: 'WHO INN / KEML-PPB Kenya / FAO KFCT / KEBS-EAS / IEC / Codex Alimentarius'
+      standard: 'WHO INN / KEML-PPB Kenya / FAO KFCT / KEBS-EAS / IEC / Codex Alimentarius'
     },
 
     categories: {
