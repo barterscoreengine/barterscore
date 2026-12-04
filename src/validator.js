@@ -694,7 +694,7 @@
       warnings.push(
         'Locale "' +
           localeCode +
-          '" is a custom locale outside the core quartet (' +
+          '" is a custom locale outside the official supported locales (' +
           SUPPORTED_LOCALES.join(', ') +
           ').'
       );

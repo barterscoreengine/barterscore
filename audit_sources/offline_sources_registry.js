@@ -582,7 +582,7 @@
     }
 
     var normalizedEntry = Object.freeze({
-      index: typeof entry.index === 'number' && entry.index >= 101 ? entry.index : 129 + CUSTOM_USER_AUDIT_SOURCES.length,
+      index: typeof entry.index === 'number' && entry.index >= 129 ? entry.index : 129 + CUSTOM_USER_AUDIT_SOURCES.length,
       id: entry.id.trim(),
       category: entry.category || 'cat_staple_foods',
       source_code: entry.source_code.trim(),

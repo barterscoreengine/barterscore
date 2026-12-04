@@ -914,7 +914,8 @@
           var num = Number(val);
           if (!Number.isFinite(num)) return String(val);
           var useComma = locCode === 'pt-BR' || locCode === 'es-ES' || locCode === 'fr-FR' || locCode === 'ru-RU';
-          var tSep = useComma ? '.' : ',';
+          var useSpace = locCode === 'fr-FR' || locCode === 'ru-RU';
+          var tSep = useSpace ? ' ' : useComma ? '.' : ',';
           var dSep = useComma ? ',' : '.';
           var d = typeof decs === 'number' && decs >= 0 ? decs : 2;
           var sgn = num < 0 ? '-' : '';
@@ -1494,7 +1495,7 @@
    *
    * @returns {Array<string>} Array of scenario identifiers.
    * @example
-   * const scenarios = BarterEngine.getAvailableScenarios(); // ['acute_collapse', 'economic_reconstruction']
+   * const scenarios = BarterEngine.getAvailableScenarios(); // ['baseline', 'acute_collapse', 'economic_reconstruction']
    */
   function getAvailableScenarios() {
     var defaultKeys = Object.keys(DEFAULT_CONTEXT_SCENARIOS);
@@ -1735,7 +1736,7 @@
   /**
    * Sets the active IETF BCP 47 locale code on this instance without mutating other instances.
    *
-   * @param {string} localeCode - Locale identifier (`'en-US'`, `'pt-BR'`, `'es-ES'`, `'fr-FR'`, `'ru-RU'`, `'sw-KE'`, `'zh-Hans'`).
+   * @param {string} localeCode - Locale identifier (`'en-US'`, `'pt-BR'`, `'es-ES'`, `'fr-FR'`, `'ru-RU'`, `'sw-KE'`, `'ar-SA'`, `'zh-Hans'`).
    * @returns {string} Active locale code for this instance.
    * @example
    * engine.setLocale('en-US');

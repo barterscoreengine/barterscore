@@ -257,7 +257,10 @@ export declare class BarterEngine {
   calculateChangeOptions(deltaPoints: number, options?: EvaluationOptions): ChangeOptionsReport;
   registerCustomItems(customItems: BarterItem[], options?: RegisterCustomItemsOptions): RegisterCustomItemsReport;
   registerLocale(localeCode: string, dictionary: LocaleDictionary): boolean;
-  registerContextScenario(scenarioId: string, config: Record<string, unknown>): boolean;
+  registerContextScenario(
+    scenarioId: string,
+    config: { category_multipliers?: Record<string, number>; tag_multipliers?: Record<string, number> }
+  ): { id: string; category_multipliers: Record<string, number>; tag_multipliers: Record<string, number> };
   setLocale(localeCode: SupportedLocaleCode): string;
   getLocale(): string;
   setCrisisPhase(phaseId: CrisisScenarioId): string;
@@ -299,7 +302,10 @@ export declare class BarterEngine {
   ): TradeSimulationResult;
   static calculateChangeOptions(deltaPoints: number, options?: EvaluationOptions): ChangeOptionsReport;
   static registerCustomItems(customItems: BarterItem[], options?: RegisterCustomItemsOptions): RegisterCustomItemsReport;
-  static registerContextScenario(scenarioId: string, config: Record<string, unknown>): boolean;
+  static registerContextScenario(
+    scenarioId: string,
+    config: { category_multipliers?: Record<string, number>; tag_multipliers?: Record<string, number> }
+  ): { id: string; category_multipliers: Record<string, number>; tag_multipliers: Record<string, number> };
   static registerLocale(localeCode: string, dictionary: LocaleDictionary): boolean;
   static setLocale(localeCode: SupportedLocaleCode): string;
   static getLocale(): string;

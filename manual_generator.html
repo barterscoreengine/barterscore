@@ -497,7 +497,7 @@
     table.quotation-table {
       width: 100%;
       border-collapse: collapse;
-      text-align: left;
+      text-align: start;
       font-size: 12px;
     }
 
@@ -696,7 +696,7 @@
 
       table.print-lookup-table th:first-child,
       table.print-lookup-table td:first-child {
-        text-align: left;
+        text-align: start;
         font-family: var(--font-sans);
         font-weight: 600;
       }
@@ -1121,8 +1121,9 @@
 
       /**
        * Formats a numeric value using the exact thousand and decimal separators of the active locale:
-       * - pt-BR, es-ES, fr-FR, and ru-RU: '.' for thousands and ',' for decimals (e.g. 58.622,42)
-       * - en-US, sw-KE, and zh-Hans: ',' for thousands and '.' for decimals (e.g. 58,622.42)
+       * - pt-BR and es-ES: '.' for thousands and ',' for decimals (e.g. 58.622,42)
+       * - fr-FR and ru-RU: ' ' for thousands and ',' for decimals (e.g. 58 622,42)
+       * - en-US, sw-KE, ar-SA, and zh-Hans: ',' for thousands and '.' for decimals (e.g. 58,622.42)
        */
       function formatNum(value, decimals, localeOverride) {
         var num = Number(value);
@@ -1131,7 +1132,8 @@
         }
         var loc = localeOverride || state.locale || 'en-US';
         var useCommaDecimal = loc === 'pt-BR' || loc === 'es-ES' || loc === 'fr-FR' || loc === 'ru-RU';
-        var thousandSep = useCommaDecimal ? '.' : ',';
+        var useSpaceThousand = loc === 'fr-FR' || loc === 'ru-RU';
+        var thousandSep = useSpaceThousand ? ' ' : useCommaDecimal ? '.' : ',';
         var decimalSep = useCommaDecimal ? ',' : '.';
         var decs = typeof decimals === 'number' && decimals >= 0 ? decimals : 2;
         var sign = num < 0 ? '-' : '';
@@ -1166,7 +1168,28 @@
         var statusTextEl = document.getElementById('validatorStatusText');
         var metricsEl = document.getElementById('validatorMetricsText');
 
-        if (report.is_valid) {
+        var loadedLocales = Object.keys(BarterCore.Locales || {});
+        var allErrors = report.errors.slice();
+        var allWarnings = report.warnings.slice();
+
+        if (Validator && typeof Validator.validateLocale === 'function') {
+          for (var l = 0; l < loadedLocales.length; l++) {
+            var locCode = loadedLocales[l];
+            var locReport = Validator.validateLocale(BarterCore.Locales[locCode], currentItems, locCode);
+            if (locReport && Array.isArray(locReport.errors)) {
+              for (var eIdx = 0; eIdx < locReport.errors.length; eIdx++) {
+                allErrors.push('[' + locCode + '] ' + locReport.errors[eIdx]);
+              }
+            }
+            if (locReport && Array.isArray(locReport.warnings)) {
+              for (var wIdx = 0; wIdx < locReport.warnings.length; wIdx++) {
+                allWarnings.push('[' + locCode + '] ' + locReport.warnings[wIdx]);
+              }
+            }
+          }
+        }
+
+        if (report.is_valid && allErrors.length === 0) {
           bannerEl.className = 'validator-banner status-ok';
           statusTextEl.textContent = uiText('validator_status_ok', 'Schema Validator Audit: 100% Validated');
         } else {
@@ -1174,11 +1197,10 @@
           statusTextEl.textContent =
             uiText('validator_status_error', 'Schema Validator Audit: Validation Errors Detected') +
             ' (' +
-            report.errors.slice(0, 2).join(' | ') +
+            allErrors.slice(0, 2).join(' | ') +
             ')';
         }
 
-        var loadedLocales = Object.keys(BarterCore.Locales || {});
         metricsEl.innerHTML =
           '<span>' +
           escapeHtml(uiText('validator_items_loaded', 'Standardized Items Loaded')) +
@@ -1191,13 +1213,13 @@
           '<span>' +
           escapeHtml(uiText('validator_warnings', 'Warnings')) +
           ': <strong>' +
-          report.warnings.length +
+          allWarnings.length +
           '</strong></span>' +
           '<span class="sep-dot">·</span>' +
           '<span>' +
           escapeHtml(uiText('validator_errors', 'Errors')) +
           ': <strong>' +
-          report.errors.length +
+          allErrors.length +
           '</strong></span>' +
           '<span class="sep-dot">·</span>' +
           '<span>Locales: <strong>' +
