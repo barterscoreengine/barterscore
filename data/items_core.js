@@ -1,5 +1,6 @@
 /**
  * @fileoverview BarterScore Engine - Complete Reference Catalog Dataset (128 Items: 100 Commodities + 28 Essential Services)
+ * @author Erisson Marques (https://github.com/erissontech)
  * @license Apache-2.0
  * @version 1.1.0
  *
