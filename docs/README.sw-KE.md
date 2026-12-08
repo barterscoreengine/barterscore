@@ -1,19 +1,33 @@
+<div align="center">
+
 # BarterScore Engine (v1.1.0)
 
-**A Local-First library for Collapse Informatics and Off-Grid Economics.**
+**A Local-First library for Collapse Informatics and Off-Grid Economics.** <br>
 *(Maktaba ya Local-First kwa Teknolojia ya Habari Wakati wa Dharura na Uchumi Bila Mtandao.)*
 
+<a href="https://github.com/barterscoreengine/barterscore/releases"><img src="https://img.shields.io/github/v/release/barterscoreengine/barterscore?style=flat-square&label=release" alt="Release"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/barterscoreengine/barterscore?style=flat-square" alt="License"></a>
+<a href="#1-misingi-mikuu-ya-usanifu"><img src="https://img.shields.io/badge/dependencies-0%20(zero)-brightgreen?style=flat-square" alt="Dependencies"></a>
+<a href="#5-uanzishaji-wa-bofya-1-bila-mtandao-uchapishaji-wa-mwongozo-wa-karatasi-na-muundo-wa-hifadhi"><img src="https://img.shields.io/badge/offline--first-file%3A%2F%2F%20ready-blue?style=flat-square" alt="Offline-First"></a>
+<a href="https://github.com/barterscoreengine/barterscore/search?l=javascript"><img src="https://img.shields.io/github/languages/top/barterscoreengine/barterscore?style=flat-square" alt="Top Language"></a>
+<a href="../index.d.ts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbarterscoreengine%2Fbarterscore%2Fmain%2Fpackage.json&query=%24.types&label=types&color=3178C6&logo=typescript&logoColor=white&style=flat-square" alt="TypeScript"></a>
+<a href="../locales"><img src="https://img.shields.io/github/directory-file-count/barterscoreengine/barterscore/locales?style=flat-square&label=i18n%20locales&color=orange" alt="Languages"></a>
+<a href="https://github.com/barterscoreengine/barterscore"><img src="https://img.shields.io/github/repo-size/barterscoreengine/barterscore?style=flat-square" alt="Repo Size"></a>
+<a href="https://github.com/barterscoreengine/barterscore/commits/main"><img src="https://img.shields.io/github/last-commit/barterscoreengine/barterscore?style=flat-square" alt="Last Commit"></a>
+<a href="https://github.com/sponsors/erissontech"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+
 > **Lugha:**
-> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md) · [**Mwongozo wa Karatasi (`OFFLINE_MANUAL.sw-KE.md`)**](./OFFLINE_MANUAL.sw-KE.md)
+> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md)
 
 ---
 
-[![Zindua Mfumo Kamili](https://img.shields.io/badge/🚀_Zindua_Mfumo_Kamili-2EA043?style=for-the-badge)](https://barterscoreengine.github.io/barterscore/manual_generator.html)
+<a href="https://barterscoreengine.github.io/barterscore/manual_generator.html"><img src="https://img.shields.io/badge/Live-Zindua_Mfumo_Kamili-2EA043?style=flat-square" alt="Zindua Mfumo Kamili"></a>
 
 ---
-<p align="center">
-  <img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
-</p>
+
+<img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
+</div>
+<br>
 
 **BarterScore Engine** ni mfumo wa kihisabati usiotegemea mtandao (*100% offline-first*), usio na utegemezi wa maktaba za nje (*zero-dependency*), na orodha rasmi ya bidhaa na huduma 128 iliyoundwa kukokotoa thamani halisi ya kimwili, kilishe na kiutendaji ya bidhaa muhimu pamoja na huduma za kitaalamu za binadamu kwa ajili ya biashara ya kubadilishana vitu (*barter*) wakati wa kukatika kwa minyororo ya usambazaji, majanga ya kibinadamu na kuporomoka kwa mifumo ya kiraia.
 
@@ -257,7 +271,7 @@ console.log('Alama ya Mwisho:', itemScore.final_score); // 16458.3288
 
 ## 7. Jinsi ya Kuongeza Bidhaa ya 129+ au Kifurushi Kipya cha Lugha
 
-Tumia `BarterEngine.registerCustomItems([item], { mode: 'merge', strict: true })` kusajili bidhaa mpya za kikanda kuanzia **Bidhaa ya 129+ (`Items 129+`)** (ikiwa ni pamoja na uwanja wa hiari `short_code?: string` wa herufi 2–4 kwa mawasiliano ya redio VHF/UHF na karatasi, mfano `'M16'`), au nakili `locales/en-US.js` kwenda `locales/[bcp47-code].js` na ukague kwa `Validator.validateLocale(customLocale, ItemsCore)`.
+Tumia `BarterEngine.registerCustomItems([item], { mode: 'merge', strict: true })` kusajili bidhaa mpya za kikanda kuanzia **Bidhaa ya 129+ (`Items 129+`)** (ikiwa ni pamoja na uwanja wa hiari `short_code?: string` wa herufi 2–4 kwa mawasiliano ya redio VHF/UHF na karatasi, mfano `'M16'`), au nakili `locales/en-US.js` kwenda `locales/[bcp47-code].js` na ukague kwa `Validator.validateDataset(ItemsCore)` na `Validator.validateLocale(customLocale, ItemsCore)` (kupitia bango la kijani la ukaguzi au Console `F12` kwenye `manual_generator.html`, au kwa `npm test` / `npm run lint` kwenye terminal).
 
 ---
 

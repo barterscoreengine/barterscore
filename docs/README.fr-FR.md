@@ -1,19 +1,33 @@
+<div align="center">
+
 # BarterScore Engine (v1.1.0)
 
-**A Local-First library for Collapse Informatics and Off-Grid Economics.**
+**A Local-First library for Collapse Informatics and Off-Grid Economics.** <br>
 *(Une bibliothèque Local-First dédiée à l’Informatique de l’Effondrement et à l’Économie Hors-Réseau.)*
 
+<a href="https://github.com/barterscoreengine/barterscore/releases"><img src="https://img.shields.io/github/v/release/barterscoreengine/barterscore?style=flat-square&label=release" alt="Release"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/barterscoreengine/barterscore?style=flat-square" alt="License"></a>
+<a href="#1-principes-architecturaux-fondamentaux"><img src="https://img.shields.io/badge/dependencies-0%20(zero)-brightgreen?style=flat-square" alt="Dependencies"></a>
+<a href="#5-exécution-hors-ligne-en-1-clic-impression-physique-et-structure-du-dépôt"><img src="https://img.shields.io/badge/offline--first-file%3A%2F%2F%20ready-blue?style=flat-square" alt="Offline-First"></a>
+<a href="https://github.com/barterscoreengine/barterscore/search?l=javascript"><img src="https://img.shields.io/github/languages/top/barterscoreengine/barterscore?style=flat-square" alt="Top Language"></a>
+<a href="../index.d.ts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbarterscoreengine%2Fbarterscore%2Fmain%2Fpackage.json&query=%24.types&label=types&color=3178C6&logo=typescript&logoColor=white&style=flat-square" alt="TypeScript"></a>
+<a href="../locales"><img src="https://img.shields.io/github/directory-file-count/barterscoreengine/barterscore/locales?style=flat-square&label=i18n%20locales&color=orange" alt="Languages"></a>
+<a href="https://github.com/barterscoreengine/barterscore"><img src="https://img.shields.io/github/repo-size/barterscoreengine/barterscore?style=flat-square" alt="Repo Size"></a>
+<a href="https://github.com/barterscoreengine/barterscore/commits/main"><img src="https://img.shields.io/github/last-commit/barterscoreengine/barterscore?style=flat-square" alt="Last Commit"></a>
+<a href="https://github.com/sponsors/erissontech"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+
 > **Langue :**
-> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md) · [**Manuel Analogique (`OFFLINE_MANUAL.fr-FR.md`)**](./OFFLINE_MANUAL.fr-FR.md)
+> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md)
 
 ---
 
-[![Lancer le Système Complet](https://img.shields.io/badge/🚀_Lancer_le_Système_Complet-2EA043?style=for-the-badge)](https://barterscoreengine.github.io/barterscore/manual_generator.html)
+<a href="https://barterscoreengine.github.io/barterscore/manual_generator.html"><img src="https://img.shields.io/badge/Live-Lancer_le_Système_Complet-2EA043?style=flat-square" alt="Lancer le Système Complet"></a>
 
 ---
-<p align="center">
-  <img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
-</p>
+
+<img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
+</div>
+<br>
 
 **BarterScore Engine** est un moteur mathématique déterministe, multiplateforme, sans aucune dépendance externe et 100% *offline-first*, conçu pour évaluer scientifiquement la valeur physique, nutritionnelle et fonctionnelle des biens essentiels et des services humains spécialisés destinés au troc lors de ruptures de chaînes d’approvisionnement, de crises humanitaires et d’effondrements civils.
 
@@ -464,13 +478,13 @@ AuditSources.registerCustomAuditSource({
 ### Ajouter l’Article 129+
 1. Ouvrez `data/items_core.js` et copiez le modèle commenté à la fin du tableau `ITEMS_CORE`.
 2. Définissez un `id` sémantique en `snake_case` en anglais (sans marque commerciale), un `short_code` optionnel isolé par catégorie (`F21+`, `N06+`, `C16+`, `M16+`, `H16+`, `W11+`, `T15+`, `V07+` ou `S29+`), et renseignez tous les paramètres physiques et nutritionnels selon la Grille de Calibration de la Section 3.
-3. Vérifiez avec `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)` qu’il n’y a 0 erreur et 0 avertissement.
+3. Vérifiez 0 erreur et 0 avertissement hors-ligne dans le navigateur (en vérifiant la bannière verte d’audit en haut de `manual_generator.html` ou en exécutant `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)` dans la Console `F12`) ou via le terminal avec `npm test` / `npm run lint`.
 4. **Enregistrez la Source d’Audit du Nouvel Article (Séparation à 2 Niveaux) :** Conservez intacte la matrice canonique `001–128` et enregistrez la source normative, pharmacopée régionale ou mesure empirique de votre `Article 129+` dans la **Section 4 (`Custom & Regional User Audit Ledger`)** de [`audit_sources/OFFLINE_AUDIT_DOSSIER.md`](../audit_sources/OFFLINE_AUDIT_DOSSIER.md) et/ou par code via `window.BarterCore.AuditSources.registerCustomAuditSource({ index: 129, id, category, source_code, baseline_note })`.
 
 ### Ajouter un Nouveau Pack de Langue (`locales/[lang].js`)
 1. Dupliquez `locales/en-US.js` sous le nom `locales/<code-BCP47>.js` (ex. `locales/de-DE.js` conformément à [IETF BCP 47](https://www.rfc-editor.org/info/bcp47)).
 2. Traduisez `categories`, `scenarios`, `ui` et `items` en employant la nomenclature commerciale et pharmaceutique officielle de la juridiction concernée.
-3. Enregistrez le dictionnaire avec `window.BarterCore.BarterEngine.registerLocale('de-DE', dictionary)` et ajoutez `<script src="locales/de-DE.js"></script>` dans `manual_generator.html`. Toute clé absente utilisera automatiquement le repli vers `en-US`, puis vers l’`id` technique.
+3. Enregistrez le dictionnaire avec `window.BarterCore.BarterEngine.registerLocale('de-DE', dictionary)`, ajoutez `<script src="locales/de-DE.js"></script>` dans `manual_generator.html` et validez 0 erreur/avertissement avec `window.BarterCore.Validator.validateLocale(dictionary, window.BarterCore.ItemsCore)` dans la Console `F12` (ou `npm test` / `npm run lint`). Toute clé absente utilisera automatiquement le repli vers `en-US`, puis vers l’`id` technique.
 
 ---
 

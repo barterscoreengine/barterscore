@@ -1,19 +1,33 @@
+<div align="center">
+
 # BarterScore Engine (v1.1.0)
 
-**A Local-First library for Collapse Informatics and Off-Grid Economics.**
+**A Local-First library for Collapse Informatics and Off-Grid Economics.** <br>
 *（面向崩溃信息学与离网经济学的本地优先开源计算库。）*
 
+<a href="https://github.com/barterscoreengine/barterscore/releases"><img src="https://img.shields.io/github/v/release/barterscoreengine/barterscore?style=flat-square&label=release" alt="Release"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/barterscoreengine/barterscore?style=flat-square" alt="License"></a>
+<a href="#1-核心架构与工程原则"><img src="https://img.shields.io/badge/dependencies-0%20(zero)-brightgreen?style=flat-square" alt="Dependencies"></a>
+<a href="#5-一键离线启动纸质速查手册打印与仓库结构"><img src="https://img.shields.io/badge/offline--first-file%3A%2F%2F%20ready-blue?style=flat-square" alt="Offline-First"></a>
+<a href="https://github.com/barterscoreengine/barterscore/search?l=javascript"><img src="https://img.shields.io/github/languages/top/barterscoreengine/barterscore?style=flat-square" alt="Top Language"></a>
+<a href="../index.d.ts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbarterscoreengine%2Fbarterscore%2Fmain%2Fpackage.json&query=%24.types&label=types&color=3178C6&logo=typescript&logoColor=white&style=flat-square" alt="TypeScript"></a>
+<a href="../locales"><img src="https://img.shields.io/github/directory-file-count/barterscoreengine/barterscore/locales?style=flat-square&label=i18n%20locales&color=orange" alt="Languages"></a>
+<a href="https://github.com/barterscoreengine/barterscore"><img src="https://img.shields.io/github/repo-size/barterscoreengine/barterscore?style=flat-square" alt="Repo Size"></a>
+<a href="https://github.com/barterscoreengine/barterscore/commits/main"><img src="https://img.shields.io/github/last-commit/barterscoreengine/barterscore?style=flat-square" alt="Last Commit"></a>
+<a href="https://github.com/sponsors/erissontech"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+
 > **语言:**
-> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md) · [**纸质离线操作手册 (`OFFLINE_MANUAL.zh-Hans.md`)**](./OFFLINE_MANUAL.zh-Hans.md)
+> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md)
 
 ---
 
-[![启动完整系统](https://img.shields.io/badge/🚀_启动完整系统-2EA043?style=for-the-badge)](https://barterscoreengine.github.io/barterscore/manual_generator.html)
+<a href="https://barterscoreengine.github.io/barterscore/manual_generator.html"><img src="https://img.shields.io/badge/Live-启动完整系统-2EA043?style=flat-square" alt="启动完整系统"></a>
 
 ---
-<p align="center">
-  <img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
-</p>
+
+<img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
+</div>
+<br>
 
 **BarterScore Engine** 是一套确定性、跨平台、零外部依赖、100% 离线优先（Offline-First）的实物与基础专业技术服务易货数学估值引擎及 128 项标准参考目录，专为供应链中断、人道主义危机及社会秩序崩溃场景下的实用价值评估与双边交换比价而设计。
 
@@ -522,7 +536,7 @@ AuditSources.registerCustomAuditSource({
 ### 扩展第 129+ 号物资
 1. 打开 `data/items_core.js`，复制文件末尾注释块中的标准物资模板。
 2. 遵循第 3 节的权重标定标尺，填写符合 WHO/INN、IEC 或国际食品法典的无商标英文 `snake_case` 语义 `id`、按分类独立编号的可选 `short_code`（`F21+`、`N06+`、`C16+`、`M16+`、`H16+`、`W11+`、`T15+`、`V07+` 或 `S29+`）及完整物理、营养参数。
-3. 运行 `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)` 确保 0 错误、0 警告。
+3. 验证 0 错误、0 警告：可在浏览器中离线打开 `manual_generator.html`（查看顶部绿色审计横幅，或在 `F12` 开发者控制台中运行 `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)`），也可在终端运行 `npm test` / `npm run lint`。
 4. **登记新增物资的独立审计溯源记录（双层隔离机制）：** 保持官方 `001–128` 核心审计矩阵原封不动，在 [`audit_sources/OFFLINE_AUDIT_DOSSIER.md`](../audit_sources/OFFLINE_AUDIT_DOSSIER.md) 的 **第 4 节（`Custom & Regional User Audit Ledger`）** 中记录您新增 `第 129+ 号物资` 的药典、国标或实测依据，和/或通过代码调用 `window.BarterCore.AuditSources.registerCustomAuditSource({ index: 129, id, category, source_code, baseline_note })` 进行动态注册。
 
 ```text
@@ -540,7 +554,7 @@ AuditSources.registerCustomAuditSource({
                                      ▼
                      [ 3. 结构与数值边界强校验 ]
                      ⚙️ src/validator.js
-                     └─ 运行 `Validator.validateDataset(ItemsCore)`
+                     └─ 运行 `Validator.validateDataset(ItemsCore)`（或 `npm test`）
                         ├─ ❌ 存在错误/警告 ──► 修正越界参数或标签格式
                         └─ ✅ 0 错误 / 0 警告（100% 确定性通过）
                                      │
@@ -554,9 +568,9 @@ AuditSources.registerCustomAuditSource({
 ```
 
 ### 新增语言包 (`locales/[lang].js`)
-1. 复制 `locales/en-US.js` 并重命名为 `locales/<BCP47语言代码>.js`（例如遵循 [IETF BCP 47](https://www.rfc-editor.org/info/bcp47) 的 `locales/fr-FR.js`）。
+1. 复制 `locales/en-US.js` 并重命名为 `locales/<BCP47语言代码>.js`（例如遵循 [IETF BCP 47](https://www.rfc-editor.org/info/bcp47) 的 `locales/de-DE.js`）。
 2. 使用目标国家/地区的法定药典与商业标准术语翻译 `categories`、`scenarios`、`ui` 与 `items`。
-3. 调用 `window.BarterCore.BarterEngine.registerLocale('fr-FR', dictionary)` 并在 `manual_generator.html` 中引入 `<script src="locales/fr-FR.js"></script>`。任何未翻译条目将自动回退至 `en-US` 乃至技术 `id`。
+3. 调用 `window.BarterCore.BarterEngine.registerLocale('de-DE', dictionary)`，在 `manual_generator.html` 中引入 `<script src="locales/de-DE.js"></script>`，并在浏览器 `F12` 控制台中运行 `window.BarterCore.Validator.validateLocale(dictionary, window.BarterCore.ItemsCore)`（或通过终端运行 `npm test` / `npm run lint`）确保 0 错误、0 警告。任何未翻译条目将自动回退至 `en-US` 乃至技术 `id`。
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────────┐
@@ -564,16 +578,17 @@ AuditSources.registerCustomAuditSource({
 └───────────────────────────────────────────────────────────────────────────────┘
 
   [ 1. 复制基准模板 ]           [ 2. 法定专业术语翻译 ]      [ 3. 引擎注册挂载 ]
-  📄 locales/en-US.js    ──►    📄 locales/fr-FR.js   ──►    ⚙️ BarterEngine
-  (基于英文标准模板复制)        (遵循 IETF BCP 47 规范：     ├─ `registerLocale('fr-FR', dict)`
-                                 采用当地药典/INN 标准翻译   └─ 在 `manual_generator.html`
-                                 `categories`、`ui`、`items`)   中引入 `<script>` 标签
+  📄 locales/en-US.js    ──►    📄 locales/de-DE.js   ──►    ⚙️ BarterEngine
+  (基于英文标准模板复制)        (遵循 IETF BCP 47 规范：     ├─ `registerLocale('de-DE', dict)`
+                                 采用当地药典/INN 标准翻译   ├─ 在 `manual_generator.html`
+                                 `categories`、`ui`、`items`)│  中引入 `<script>` 标签
+                                                             └─ `Validator.validateLocale(...)`
                                              │
                                              ▼
   ┌─────────────────────────────────────────────────────────────────────────┐
   │       三级自动回退链（确保界面与纸质手册永不崩溃或出现空白）            │
   │                                                                         │
-  │   当前激活语言 (`fr-FR`) ──► 默认英文 (`en-US`) ──► 底层技术 ID         │
+  │   当前激活语言 (`de-DE`) ──► 默认英文 (`en-US`) ──► 底层技术 ID         │
   │     (若词条存在则直接返回)     (若缺失当前语言翻译)    (`snake_case`)   │
   └─────────────────────────────────────────────────────────────────────────┘
 ```

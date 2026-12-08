@@ -1,19 +1,33 @@
+<div align="center">
+
 # BarterScore Engine (v1.1.0)
 
-**A Local-First library for Collapse Informatics and Off-Grid Economics.**
+**A Local-First library for Collapse Informatics and Off-Grid Economics.** <br>
 *(مكتبة برمجية تعمل محلياً بالكامل لمعلوماتية الأزمات والاقتصاد المستقل عن الشبكة.)*
 
+<a href="https://github.com/barterscoreengine/barterscore/releases"><img src="https://img.shields.io/github/v/release/barterscoreengine/barterscore?style=flat-square&label=release" alt="Release"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/barterscoreengine/barterscore?style=flat-square" alt="License"></a>
+<a href="#1-المبادئ-المعمارية-الأساسية"><img src="https://img.shields.io/badge/dependencies-0%20(zero)-brightgreen?style=flat-square" alt="Dependencies"></a>
+<a href="#5-التشغيل-بنقرة-واحدة-دون-إنترنت-طباعة-الدليل-الورقي-وهيكل-المستودع"><img src="https://img.shields.io/badge/offline--first-file%3A%2F%2F%20ready-blue?style=flat-square" alt="Offline-First"></a>
+<a href="https://github.com/barterscoreengine/barterscore/search?l=javascript"><img src="https://img.shields.io/github/languages/top/barterscoreengine/barterscore?style=flat-square" alt="Top Language"></a>
+<a href="../index.d.ts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbarterscoreengine%2Fbarterscore%2Fmain%2Fpackage.json&query=%24.types&label=types&color=3178C6&logo=typescript&logoColor=white&style=flat-square" alt="TypeScript"></a>
+<a href="../locales"><img src="https://img.shields.io/github/directory-file-count/barterscoreengine/barterscore/locales?style=flat-square&label=i18n%20locales&color=orange" alt="Languages"></a>
+<a href="https://github.com/barterscoreengine/barterscore"><img src="https://img.shields.io/github/repo-size/barterscoreengine/barterscore?style=flat-square" alt="Repo Size"></a>
+<a href="https://github.com/barterscoreengine/barterscore/commits/main"><img src="https://img.shields.io/github/last-commit/barterscoreengine/barterscore?style=flat-square" alt="Last Commit"></a>
+<a href="https://github.com/sponsors/erissontech"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+
 > **اللغة:**
-> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md) · [**الدليل الميداني الورقي (`OFFLINE_MANUAL.ar-SA.md`)**](./OFFLINE_MANUAL.ar-SA.md)
+> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md)
 
 ---
 
-[![تشغيل النظام الكامل](https://img.shields.io/badge/🚀_تشغيل_النظام_الكامل-2EA043?style=for-the-badge)](https://barterscoreengine.github.io/barterscore/manual_generator.html)
+<a href="https://barterscoreengine.github.io/barterscore/manual_generator.html"><img src="https://img.shields.io/badge/Live-تشغيل_النظام_الكامل-2EA043?style=flat-square" alt="تشغيل النظام الكامل"></a>
 
 ---
-<p align="center">
-  <img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
-</p>
+
+<img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
+</div>
+<br>
 
 **BarterScore Engine** هو محرك رياضي حتمي، متعدد المنصات، عديم الاعتماديات الخارجية (*Zero-Dependency*)، ويعمل دون اتصال بالإنترنت بنسبة 100% (*Offline-First*)، مزود بدليل مرجعي يضم **128 عنصراً وخدمة قياسية** لتقييم القيمة الفيزيائية والغذائية والوظيفية للسلع الأساسية والخدمات البشرية التخصصية في سيناريوهات انقطاع سلاسل الإمداد، الأزمات الإنسانية، والانهيار المدني.
 
@@ -257,7 +271,7 @@ console.log('النقاط النهائية:', itemScore.final_score); // 16458.3
 
 ## 7. كيفية إضافة العنصر 129+ أو حزمة لغة جديدة
 
-استخدم الدالة `BarterEngine.registerCustomItems([item], { mode: 'merge', strict: true })` لتسجيل سلع أو خدمات إقليمية جديدة بدءاً من **العنصر 129+ (`Items 129+`)** (بما في ذلك الحقل الاختياري `short_code?: string` المكون من 2 إلى 4 أحرف/أرقام لاتصالات الراديو VHF/UHF والسجلات الورقية مثل `'M16'`)، أو انسخ القالب `locales/en-US.js` إلى `locales/[bcp47-code].js` وافحصه عبر `Validator.validateLocale(customLocale, ItemsCore)`.
+استخدم الدالة `BarterEngine.registerCustomItems([item], { mode: 'merge', strict: true })` لتسجيل سلع أو خدمات إقليمية جديدة بدءاً من **العنصر 129+ (`Items 129+`)** (بما في ذلك الحقل الاختياري `short_code?: string` المكون من 2 إلى 4 أحرف/أرقام لاتصالات الراديو VHF/UHF والسجلات الورقية مثل `'M16'`)، أو انسخ القالب `locales/en-US.js` إلى `locales/[bcp47-code].js` وافحصه عبر `Validator.validateDataset(ItemsCore)` و`Validator.validateLocale(customLocale, ItemsCore)` (عبر شريط التدقيق الأخضر أو وحدة تحكم المتصفح `F12` في `manual_generator.html`، أو عبر الأمر `npm test` / `npm run lint` في الطرفية).
 
 ---
 

@@ -1,19 +1,33 @@
+<div align="center">
+
 # BarterScore Engine (v1.1.0)
 
-**A Local-First library for Collapse Informatics and Off-Grid Economics.**
+**A Local-First library for Collapse Informatics and Off-Grid Economics.** <br>
 *(Uma biblioteca Local-First para Informática do Colapso e Economia Off-Grid.)*
 
+<a href="https://github.com/barterscoreengine/barterscore/releases"><img src="https://img.shields.io/github/v/release/barterscoreengine/barterscore?style=flat-square&label=release" alt="Release"></a>
+<a href="../LICENSE"><img src="https://img.shields.io/github/license/barterscoreengine/barterscore?style=flat-square" alt="License"></a>
+<a href="#1-princípios-arquiteturais"><img src="https://img.shields.io/badge/dependencies-0%20(zero)-brightgreen?style=flat-square" alt="Dependencies"></a>
+<a href="#5-execução-offline-em-1-clique-impressão-física-e-estrutura-do-repositório"><img src="https://img.shields.io/badge/offline--first-file%3A%2F%2F%20ready-blue?style=flat-square" alt="Offline-First"></a>
+<a href="https://github.com/barterscoreengine/barterscore/search?l=javascript"><img src="https://img.shields.io/github/languages/top/barterscoreengine/barterscore?style=flat-square" alt="Top Language"></a>
+<a href="../index.d.ts"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbarterscoreengine%2Fbarterscore%2Fmain%2Fpackage.json&query=%24.types&label=types&color=3178C6&logo=typescript&logoColor=white&style=flat-square" alt="TypeScript"></a>
+<a href="../locales"><img src="https://img.shields.io/github/directory-file-count/barterscoreengine/barterscore/locales?style=flat-square&label=i18n%20locales&color=orange" alt="Languages"></a>
+<a href="https://github.com/barterscoreengine/barterscore"><img src="https://img.shields.io/github/repo-size/barterscoreengine/barterscore?style=flat-square" alt="Repo Size"></a>
+<a href="https://github.com/barterscoreengine/barterscore/commits/main"><img src="https://img.shields.io/github/last-commit/barterscoreengine/barterscore?style=flat-square" alt="Last Commit"></a>
+<a href="https://github.com/sponsors/erissontech"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white" alt="Sponsor"></a>
+
 > **Idioma:**
-> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md) · [**Manual Analógico (`OFFLINE_MANUAL.pt-BR.md`)**](./OFFLINE_MANUAL.pt-BR.md)
+> [**English (en-US)**](../README.md) · [**Português (pt-BR)**](./README.pt-BR.md) · [**Español (es-ES)**](./README.es-ES.md) · [**Français (fr-FR)**](./README.fr-FR.md) · [**Русский (ru-RU)**](./README.ru-RU.md) · [**Kiswahili (sw-KE)**](./README.sw-KE.md) · [**العربية (ar-SA)**](./README.ar-SA.md) · [**简体中文 (zh-Hans)**](./README.zh-Hans.md)
 
 ---
 
-[![Iniciar Sistema Completo](https://img.shields.io/badge/🚀_Iniciar_Sistema_Completo-2EA043?style=for-the-badge)](https://barterscoreengine.github.io/barterscore/manual_generator.html)
+<a href="https://barterscoreengine.github.io/barterscore/manual_generator.html"><img src="https://img.shields.io/badge/Live-Iniciar_Sistema_Completo-2EA043?style=flat-square" alt="Iniciar Sistema Completo"></a>
 
 ---
-<p align="center">
-  <img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
-</p>
+
+<img width="557" height="279" alt="banner-readme" src="../attachments/banner-readme.jpg" />
+</div>
+<br>
 
 O **BarterScore Engine** é um motor matemático determinístico, multiplataforma, sem dependências externas e 100% *offline-first*, projetado para avaliar cientificamente o valor físico, nutricional e funcional de itens essenciais e serviços humanos especializados para escambo em cenários de ruptura logística, crises humanitárias e colapso civil.
 
@@ -522,7 +536,7 @@ AuditSources.registerCustomAuditSource({
 ### Adicionando o Item 129+
 1. Abra `data/items_core.js` e copie o bloco de template comentado no final do array `ITEMS_CORE`.
 2. Defina um `id` semântico em `snake_case` em inglês (sem marcas comerciais), um `short_code` opcional isolado por categoria (`F21+`, `N06+`, `C16+`, `M16+`, `H16+`, `W11+`, `T15+`, `V07+` ou `S29+`), e preencha todas as propriedades físicas e nutricionais seguindo a Rubrica de Calibração da Seção 3.
-3. Valide com `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)` garantindo 0 erros e 0 avisos.
+3. Verifique 0 erros e 0 avisos abrindo o `manual_generator.html` no navegador (conferindo o banner verde no topo ou executando `window.BarterCore.Validator.validateDataset(window.BarterCore.ItemsCore)` no Console `F12`) ou via terminal com `npm test` / `npm run lint`.
 4. **Registre a Fonte de Auditoria do Novo Item (Separação em 2 Camadas):** Mantenha a matriz oficial `001–128` intacta e documente a fonte normativa, farmacopeia regional ou ensaio empírico do seu `Item 129+` na **Seção 4 (`Custom & Regional User Audit Ledger`)** de [`audit_sources/OFFLINE_AUDIT_DOSSIER.md`](../audit_sources/OFFLINE_AUDIT_DOSSIER.md) e/ou via código usando `window.BarterCore.AuditSources.registerCustomAuditSource({ index: 129, id, category, source_code, baseline_note })`.
 
 ```text
@@ -540,7 +554,7 @@ AuditSources.registerCustomAuditSource({
                                      ▼
                      [ 3. VALIDAÇÃO DE INTEGRIDADE ]
                      ⚙️ src/validator.js
-                     └─ Executar `Validator.validateDataset(ItemsCore)`
+                     └─ Executar `Validator.validateDataset(ItemsCore)` (ou `npm test`)
                         ├─ ❌ Com erro/aviso ──► Corrigir limites ou tags
                         └─ ✅ 0 erros / 0 avisos (100% determinístico)
                                      │
@@ -554,9 +568,9 @@ AuditSources.registerCustomAuditSource({
 ```
 
 ### Adicionando um Novo Pacote de Idioma (`locales/[lang].js`)
-1. Duplique `locales/en-US.js` para `locales/<codigo-BCP47>.js` (ex.: `locales/fr-FR.js` seguindo a [IETF BCP 47](https://www.rfc-editor.org/info/bcp47)).
+1. Duplique `locales/en-US.js` para `locales/<codigo-BCP47>.js` (ex.: `locales/de-DE.js` seguindo a [IETF BCP 47](https://www.rfc-editor.org/info/bcp47)).
 2. Traduza as chaves `categories`, `scenarios`, `ui` e `items` utilizando a nomenclatura comercial e farmacêutica oficial do país.
-3. Registre o dicionário com `window.BarterCore.BarterEngine.registerLocale('fr-FR', dictionary)` e inclua `<script src="locales/fr-FR.js"></script>` em `manual_generator.html`. Qualquer chave ausente fará fallback automático para `en-US` e, em seguida, para o `id` técnico.
+3. Registre o dicionário com `window.BarterCore.BarterEngine.registerLocale('de-DE', dictionary)`, inclua `<script src="locales/de-DE.js"></script>` em `manual_generator.html` e valide 0 erros e 0 avisos com `window.BarterCore.Validator.validateLocale(dictionary, window.BarterCore.ItemsCore)` no Console `F12` do navegador (ou `npm test` / `npm run lint`). Qualquer chave ausente fará fallback automático para `en-US` e, em seguida, para o `id` técnico.
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────────┐
@@ -564,17 +578,17 @@ AuditSources.registerCustomAuditSource({
 └───────────────────────────────────────────────────────────────────────────────┘
 
   [ 1. CRIAR DICIONÁRIO ]       [ 2. TRADUÇÃO TÉCNICA ]      [ 3. REGISTRO ]
-  📄 locales/en-US.js    ──►    📄 locales/fr-FR.js   ──►    ⚙️ BarterEngine
-  (Duplicar arquivo base)       (Padrão IETF BCP 47:         ├─ `registerLocale('fr-FR', dict)`
-                                 traduzir `categories`,      └─ Incluir `<script>` em
-                                 `scenarios`, `ui`, `items`     `manual_generator.html`
-                                 com termos regulados/INN)
+  📄 locales/en-US.js    ──►    📄 locales/de-DE.js   ──►    ⚙️ BarterEngine
+  (Duplicar arquivo base)       (Padrão IETF BCP 47:         ├─ `registerLocale('de-DE', dict)`
+                                 traduzir `categories`,      ├─ Incluir `<script>` em
+                                 `scenarios`, `ui`, `items`  │  `manual_generator.html`
+                                 com termos regulados/INN)   └─ `Validator.validateLocale(...)`
                                              │
                                              ▼
   ┌─────────────────────────────────────────────────────────────────────────┐
   │       CADEIA AUTOMÁTICA DE FALLBACK (NUNCA QUEBRA A INTERFACE)          │
   │                                                                         │
-  │   Idioma Ativo (`fr-FR`) ──► Inglês Padrão (`en-US`) ──► ID Técnico     │
+  │   Idioma Ativo (`de-DE`) ──► Inglês Padrão (`en-US`) ──► ID Técnico     │
   │     (Se a chave existir)       (Se faltar tradução)      (`snake_case`) │
   └─────────────────────────────────────────────────────────────────────────┘
 ```
