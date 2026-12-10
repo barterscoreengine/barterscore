@@ -66,12 +66,21 @@ export interface ContextModifierBreakdown {
   applied_tags: Array<{ tag: string; multiplier: number }>;
 }
 
+export interface StructuredContextModifiers {
+  category_multipliers?: Record<string, number>;
+  tag_multipliers?: Record<string, number>;
+  direct_multiplier?: number;
+  [flatTag: string]: number | Record<string, number> | undefined;
+}
+
+export type ContextModifiersInput = Record<string, number> | StructuredContextModifiers;
+
 export interface EvaluationOptions {
   current_lifecycle_remaining?: number;
   remainingDays?: number;
   scenario?: CrisisScenarioId;
   crisisPhase?: CrisisScenarioId;
-  contextModifiers?: Record<string, number>;
+  contextModifiers?: ContextModifiersInput;
   includeServicesInChange?: boolean;
 }
 
@@ -137,7 +146,18 @@ export interface TradeOptions {
   current_lifecycle_remaining?: number;
   requestRemainingDays?: number;
   request_lifecycle_remaining?: number;
-  contextModifiers?: Record<string, number>;
+  contextModifiers?: ContextModifiersInput;
+}
+
+export interface TradeConfigObject extends TradeOptions {
+  offerItem?: BarterItem | string;
+  offerItemId?: string;
+  offer_item_id?: string;
+  offerQuantity?: number;
+  offer_quantity?: number;
+  requestItem?: BarterItem | string;
+  requestItemId?: string;
+  request_item_id?: string;
 }
 
 export interface TradeImbalanceReport {
@@ -246,8 +266,9 @@ export declare class BarterEngine {
     category?: CategorySlug;
     locale?: SupportedLocaleCode;
     scenario?: CrisisScenarioId;
-    contextModifiers?: Record<string, number>;
+    contextModifiers?: ContextModifiersInput;
   }): EvaluatedCatalogEntry[];
+  calculateTrade(config: TradeConfigObject): TradeSimulationResult;
   calculateTrade(
     offerItemOrId: BarterItem | string,
     offerQuantity: number,
@@ -261,6 +282,7 @@ export declare class BarterEngine {
     scenarioId: string,
     config: { category_multipliers?: Record<string, number>; tag_multipliers?: Record<string, number> }
   ): { id: string; category_multipliers: Record<string, number>; tag_multipliers: Record<string, number> };
+  unregisterContextScenario(scenarioId: string): boolean;
   setLocale(localeCode: SupportedLocaleCode): string;
   getLocale(): string;
   setCrisisPhase(phaseId: CrisisScenarioId): string;
@@ -271,29 +293,46 @@ export declare class BarterEngine {
   getAvailableScenarios(): string[];
   calculateNutritionalIndex(item: BarterItem): number;
   calculateNutritionalIndexDetailed(item: BarterItem): NutritionalIndexBreakdown;
-  calculateBaseScore(item: BarterItem, options?: { current_lifecycle_remaining?: number }): number;
-  calculateContextModifier(item: BarterItem, scenarioOrOptions?: CrisisScenarioId | EvaluationOptions): number;
+  calculateBaseScore(
+    item: BarterItem,
+    options?: { current_lifecycle_remaining?: number; remainingDays?: number }
+  ): number;
+  calculateContextModifier(
+    item: BarterItem,
+    scenarioId?: CrisisScenarioId,
+    customModifiers?: ContextModifiersInput
+  ): number;
   calculateContextModifierDetailed(
     item: BarterItem,
-    scenarioOrOptions?: CrisisScenarioId | EvaluationOptions
+    scenarioId?: CrisisScenarioId,
+    customModifiers?: ContextModifiersInput
   ): ContextModifierBreakdown;
 
   static clamp(value: number, min: number, max: number): number;
   static calculateNutritionalIndex(item: BarterItem): number;
   static calculateNutritionalIndexDetailed(item: BarterItem): NutritionalIndexBreakdown;
-  static calculateBaseScore(item: BarterItem, options?: { current_lifecycle_remaining?: number }): number;
-  static calculateContextModifier(item: BarterItem, scenarioOrOptions?: CrisisScenarioId | EvaluationOptions): number;
+  static calculateBaseScore(
+    item: BarterItem,
+    options?: { current_lifecycle_remaining?: number; remainingDays?: number }
+  ): number;
+  static calculateContextModifier(
+    item: BarterItem,
+    scenarioId?: CrisisScenarioId,
+    customModifiers?: ContextModifiersInput
+  ): number;
   static calculateContextModifierDetailed(
     item: BarterItem,
-    scenarioOrOptions?: CrisisScenarioId | EvaluationOptions
+    scenarioId?: CrisisScenarioId,
+    customModifiers?: ContextModifiersInput
   ): ContextModifierBreakdown;
   static evaluateItem(itemOrId: BarterItem | string, options?: EvaluationOptions): EvaluationReport;
   static evaluateCatalog(options?: {
     category?: CategorySlug;
     locale?: SupportedLocaleCode;
     scenario?: CrisisScenarioId;
-    contextModifiers?: Record<string, number>;
+    contextModifiers?: ContextModifiersInput;
   }): EvaluatedCatalogEntry[];
+  static calculateTrade(config: TradeConfigObject): TradeSimulationResult;
   static calculateTrade(
     offerItemOrId: BarterItem | string,
     offerQuantity: number,
@@ -306,6 +345,7 @@ export declare class BarterEngine {
     scenarioId: string,
     config: { category_multipliers?: Record<string, number>; tag_multipliers?: Record<string, number> }
   ): { id: string; category_multipliers: Record<string, number>; tag_multipliers: Record<string, number> };
+  static unregisterContextScenario(scenarioId: string): boolean;
   static registerLocale(localeCode: string, dictionary: LocaleDictionary): boolean;
   static setLocale(localeCode: SupportedLocaleCode): string;
   static getLocale(): string;
@@ -321,30 +361,47 @@ export interface ValidationReport {
   is_valid: boolean;
   errors: string[];
   warnings: string[];
+  item_id?: string;
+  locale_code?: string;
+  total_items?: number;
+  valid_items?: number;
+  invalid_items?: number;
+  item_reports?: ValidationReport[];
   item_count?: number;
+}
+
+export interface LocaleValidationOptions {
+  referenceLocale?: LocaleDictionary | false;
 }
 
 export interface ValidatorNamespace {
   readonly VERSION: string;
   readonly VALID_CATEGORIES: ReadonlyArray<CategorySlug>;
+  readonly VALID_SCENARIOS: ReadonlyArray<CrisisScenarioId>;
   readonly VALID_UNIT_MEASURES: ReadonlyArray<UnitMeasure>;
   readonly SUPPORTED_LOCALES: ReadonlyArray<SupportedLocaleCode>;
   readonly BOUNDS: Readonly<Record<string, number>>;
   readonly PROHIBITED_BRAND_TERMS: ReadonlyArray<string>;
+  readonly LOCALE_PROHIBITED_BRAND_TERMS: ReadonlyArray<string>;
   validateItem(item: unknown): ValidationReport;
   validateDataset(items: unknown[]): ValidationReport;
   validateLocale(
     localeCodeOrObj: string | LocaleDictionary,
-    localeObjOrReferenceItems?: LocaleDictionary | BarterItem[],
-    referenceItems?: BarterItem[]
+    localeObjOrReferenceItems?: LocaleDictionary | BarterItem[] | string,
+    referenceItemsOrLocaleCode?: BarterItem[] | string | LocaleValidationOptions,
+    options?: LocaleValidationOptions
   ): ValidationReport;
 }
 
 export interface LocaleDictionary {
   meta?: {
-    locale: string;
-    language_name: string;
+    code: string;
+    name: string;
+    native_name: string;
     direction?: 'ltr' | 'rtl';
+    standard?: string;
+    locale?: string;
+    language_name?: string;
     standard_reference?: string;
   };
   categories: Record<string, { name: string; description: string }>;

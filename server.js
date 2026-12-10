@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = parseInt(process.env.PORT, 10) || 3000;
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -22,12 +22,32 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  const reqUrl = (req.url || '/').split('?')[0];
-  const relativePath = reqUrl === '/' ? 'manual_generator.html' : reqUrl.replace(/^\/+/, '');
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('405 Method Not Allowed');
+    return;
+  }
+
+  let decodedUrl;
+  try {
+    decodedUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch (_err) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
+
+  if (decodedUrl.includes('\0')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('400 Bad Request');
+    return;
+  }
+
+  const relativePath = decodedUrl === '/' ? 'manual_generator.html' : decodedUrl.replace(/^\/+/, '');
   const filePath = path.resolve(ROOT_DIR, relativePath);
 
-  // Security: prevent directory traversal outside ROOT_DIR
-  if (!filePath.startsWith(ROOT_DIR)) {
+  // Security: strictly confine resolved paths inside ROOT_DIR (trailing path.sep blocks sibling-prefix bypass)
+  if (filePath !== ROOT_DIR && !filePath.startsWith(ROOT_DIR + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('403 Forbidden');
     return;

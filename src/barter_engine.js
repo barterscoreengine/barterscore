@@ -353,19 +353,24 @@
    * @param {Object} [options] - Optional lifecycle override parameters.
    * @returns {number} Effective remaining shelf life in days.
    */
+  function parseNonNegativeLifecycle(val) {
+    var num = Number(val);
+    return Number.isFinite(num) && num > 0 ? num : 0;
+  }
+
   function resolveEffectiveLifecycle(item, options) {
     if (options && typeof options === 'object') {
       if (options.current_lifecycle_remaining !== undefined && options.current_lifecycle_remaining !== null) {
-        return Math.max(0, Number(options.current_lifecycle_remaining));
+        return parseNonNegativeLifecycle(options.current_lifecycle_remaining);
       }
       if (options.remainingDays !== undefined && options.remainingDays !== null) {
-        return Math.max(0, Number(options.remainingDays));
+        return parseNonNegativeLifecycle(options.remainingDays);
       }
     }
     if (item.current_lifecycle_remaining !== undefined && item.current_lifecycle_remaining !== null) {
-      return Math.max(0, Number(item.current_lifecycle_remaining));
+      return parseNonNegativeLifecycle(item.current_lifecycle_remaining);
     }
-    return Math.max(0, Number(item.lifecycle_units || 0));
+    return parseNonNegativeLifecycle(item.lifecycle_units || 0);
   }
 
   /**
@@ -404,7 +409,19 @@
     var FP = Number(item.psychological_factor);
     var Frag = Number(item.fragility_index);
 
-    if (E <= 0 || P <= 0 || Vol < 0 || V <= 0) {
+    if (
+      !Number.isFinite(E) ||
+      !Number.isFinite(P) ||
+      !Number.isFinite(Vol) ||
+      !Number.isFinite(V) ||
+      !Number.isFinite(CP) ||
+      !Number.isFinite(FP) ||
+      !Number.isFinite(Frag) ||
+      E <= 0 ||
+      P <= 0 ||
+      Vol < 0 ||
+      V <= 0
+    ) {
       return 0;
     }
 
@@ -417,34 +434,242 @@
   }
 
   /**
+   * Immutable built-in crisis scenario identifiers that cannot be overwritten or unregistered.
+   * @type {ReadonlyArray<string>}
+   */
+  var BUILT_IN_SCENARIO_IDS = Object.freeze(['baseline', 'acute_collapse', 'economic_reconstruction']);
+
+  /**
+   * Validates that a context multiplier is a finite non-negative number (`>= 0`).
+   *
+   * @param {*} value - Candidate multiplier value.
+   * @param {string} label - Diagnostic label for error messages.
+   * @returns {number} Validated finite multiplier.
+   */
+  function validateMultiplierValue(value, label) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+      throw new Error(label + ' must be a finite non-negative number (>= 0). Received: ' + String(value) + '.');
+    }
+    return value;
+  }
+
+  /**
+   * Validates and shallow-clones a map of `{ key: multiplier }` entries.
+   *
+   * @param {*} mapObj - Candidate multiplier map object.
+   * @param {string} mapName - Diagnostic name for error messages.
+   * @returns {Object<string, number>} Validated shallow copy.
+   */
+  function validateMultiplierMap(mapObj, mapName) {
+    if (mapObj === undefined || mapObj === null) {
+      return {};
+    }
+    if (typeof mapObj !== 'object' || Array.isArray(mapObj)) {
+      throw new Error(mapName + ' must be a plain object mapping keys to finite non-negative numbers.');
+    }
+    var clean = {};
+    var keys = Object.keys(mapObj);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (!key || !key.trim()) {
+        throw new Error(mapName + ' contains an empty multiplier key.');
+      }
+      clean[key] = validateMultiplierValue(mapObj[key], mapName + '["' + key + '"]');
+    }
+    return clean;
+  }
+
+  /**
+   * Collects all available crisis scenario IDs across built-in presets, global custom scenarios,
+   * and optional per-instance custom scenarios.
+   *
+   * @param {Object} [instanceScenarios] - Optional per-instance custom scenario registry.
+   * @returns {Array<string>} Deduplicated array of scenario IDs starting with `'baseline'`.
+   */
+  function getAvailableScenariosFromStore(instanceScenarios) {
+    var combined = ['baseline'];
+    var defaultKeys = Object.keys(DEFAULT_CONTEXT_SCENARIOS);
+    for (var d = 0; d < defaultKeys.length; d++) {
+      if (combined.indexOf(defaultKeys[d]) === -1) {
+        combined.push(defaultKeys[d]);
+      }
+    }
+    var globalCustomKeys = Object.keys(customScenariosMap);
+    for (var g = 0; g < globalCustomKeys.length; g++) {
+      if (combined.indexOf(globalCustomKeys[g]) === -1) {
+        combined.push(globalCustomKeys[g]);
+      }
+    }
+    if (instanceScenarios && typeof instanceScenarios === 'object') {
+      var instKeys = Object.keys(instanceScenarios);
+      for (var k = 0; k < instKeys.length; k++) {
+        if (combined.indexOf(instKeys[k]) === -1) {
+          combined.push(instKeys[k]);
+        }
+      }
+    }
+    return combined;
+  }
+
+  /**
+   * Checks whether a scenario ID is built-in (`baseline`, `acute_collapse`, `economic_reconstruction`)
+   * or registered in either the instance or global custom scenario store.
+   *
+   * @param {string} scenarioId
+   * @param {Object} [instanceScenarios]
+   * @returns {boolean}
+   */
+  function isKnownScenario(scenarioId, instanceScenarios) {
+    if (typeof scenarioId !== 'string' || !scenarioId.trim()) {
+      return false;
+    }
+    var cleanId = scenarioId.trim();
+    if (cleanId === 'baseline') {
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(DEFAULT_CONTEXT_SCENARIOS, cleanId)) {
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(customScenariosMap, cleanId)) {
+      return true;
+    }
+    if (
+      instanceScenarios &&
+      typeof instanceScenarios === 'object' &&
+      Object.prototype.hasOwnProperty.call(instanceScenarios, cleanId)
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Ensures a crisis scenario ID exists before evaluation or phase activation.
+   * Prevents typos from silently falling back to neutral `1.0x` baseline multipliers.
+   *
+   * @param {string} scenarioId
+   * @param {Object} [instanceScenarios]
+   * @returns {string} Trimmed valid scenario ID.
+   */
+  function assertKnownScenario(scenarioId, instanceScenarios) {
+    var cleanId = typeof scenarioId === 'string' ? scenarioId.trim() : '';
+    if (!isKnownScenario(cleanId, instanceScenarios)) {
+      throw new Error(
+        'Unknown crisis scenario "' +
+          String(scenarioId) +
+          '". Available scenarios: ' +
+          getAvailableScenariosFromStore(instanceScenarios).join(', ') +
+          '.'
+      );
+    }
+    return cleanId;
+  }
+
+  /**
+   * Internal helper to register a validated custom crisis scenario into a target store.
+   *
+   * @param {Object} targetStore - Either module-level `customScenariosMap` or instance `_customScenarios`.
+   * @param {string} scenarioId - Custom semantic scenario identifier.
+   * @param {Object} scenarioConfig - Multipliers by category and functional tag.
+   * @returns {Object} The registered scenario configuration object.
+   */
+  function registerContextScenarioInStore(targetStore, scenarioId, scenarioConfig) {
+    if (typeof scenarioId !== 'string' || !scenarioId.trim()) {
+      throw new Error('registerContextScenario requires a non-empty string scenarioId.');
+    }
+    var cleanId = scenarioId.trim();
+    if (BUILT_IN_SCENARIO_IDS.indexOf(cleanId) !== -1) {
+      throw new Error(
+        'Cannot overwrite immutable built-in scenario "' +
+          cleanId +
+          '". Register a custom scenario ID or pass runtime contextModifiers instead.'
+      );
+    }
+    if (scenarioConfig !== undefined && scenarioConfig !== null && (typeof scenarioConfig !== 'object' || Array.isArray(scenarioConfig))) {
+      throw new Error('registerContextScenario requires scenarioConfig to be a plain object.');
+    }
+    var config = scenarioConfig || {};
+    var categoryMultipliers = validateMultiplierMap(
+      config.category_multipliers,
+      'scenario "' + cleanId + '" category_multipliers'
+    );
+    var tagMultipliers = validateMultiplierMap(
+      config.tag_multipliers,
+      'scenario "' + cleanId + '" tag_multipliers'
+    );
+
+    targetStore[cleanId] = {
+      id: cleanId,
+      category_multipliers: categoryMultipliers,
+      tag_multipliers: tagMultipliers
+    };
+
+    return targetStore[cleanId];
+  }
+
+  /**
+   * Internal helper to unregister a custom crisis scenario from a target store.
+   *
+   * @param {Object} targetStore
+   * @param {string} scenarioId
+   * @returns {boolean} `true` if a custom scenario was removed, `false` otherwise.
+   */
+  function unregisterContextScenarioInStore(targetStore, scenarioId) {
+    if (typeof scenarioId !== 'string' || !scenarioId.trim()) {
+      return false;
+    }
+    var cleanId = scenarioId.trim();
+    if (BUILT_IN_SCENARIO_IDS.indexOf(cleanId) !== -1) {
+      return false;
+    }
+    if (Object.prototype.hasOwnProperty.call(targetStore, cleanId)) {
+      delete targetStore[cleanId];
+      return true;
+    }
+    return false;
+  }
+
+  /**
    * Registers or updates a custom crisis scenario for External Context Modifier (MEC) calculations.
+   *
+   * Mathematical & Calibration Notes:
+   * - MEC is strictly multiplicative: `MEC = category_multiplier × ∏(matching tag_multipliers) × direct_multiplier`.
+   *   Items carrying multiple matching tags compound all matching multipliers (calibrate tag weights conservatively).
+   * - All categories — including `cat_store_of_value` — default to `1.0x` in custom scenarios.
+   *   To penalize precious metals in a custom crisis scenario, set `category_multipliers.cat_store_of_value`
+   *   explicitly without duplicating the same penalty on `precious_metal` / `numismatic_bullion` tags.
+   * - Built-in immutable scenarios (`'baseline'`, `'acute_collapse'`, `'economic_reconstruction'`) cannot be overwritten.
+   * - Calling statically registers globally; calling on `new BarterEngine()` registers isolated to that instance.
    *
    * @param {string} scenarioId - Semantic identifier for the scenario (e.g., `'grid_down_winter'`).
    * @param {{
    *   category_multipliers?: Object<string, number>,
    *   tag_multipliers?: Object<string, number>
-   * }} scenarioConfig - Multipliers by category and functional tag.
+   * }} scenarioConfig - Multipliers by category and functional tag (finite numbers `>= 0`).
    * @returns {Object} The registered scenario configuration object.
    * @example
    * BarterEngine.registerContextScenario('extreme_drought', {
-   *   category_multipliers: { cat_water_fire_shelter: 2.5 },
-   *   tag_multipliers: { hydration: 3.0, water_purification: 2.8 }
+   *   category_multipliers: { cat_water_fire_shelter: 1.5, cat_store_of_value: 0.05 },
+   *   tag_multipliers: { hydration: 1.6, water_purification: 1.5 }
    * });
    */
   function registerContextScenario(scenarioId, scenarioConfig) {
-    if (typeof scenarioId !== 'string' || !scenarioId.trim()) {
-      throw new Error('registerContextScenario requires a non-empty string scenarioId.');
+    return registerContextScenarioInStore(customScenariosMap, scenarioId, scenarioConfig);
+  }
+
+  /**
+   * Removes a previously registered global custom crisis scenario.
+   * Built-in scenarios (`'baseline'`, `'acute_collapse'`, `'economic_reconstruction'`) cannot be removed.
+   *
+   * @param {string} scenarioId - Custom scenario identifier to remove.
+   * @returns {boolean} `true` if removed, `false` if not found or built-in.
+   */
+  function unregisterContextScenario(scenarioId) {
+    var removed = unregisterContextScenarioInStore(customScenariosMap, scenarioId);
+    if (removed && typeof scenarioId === 'string' && activeCrisisPhaseId === scenarioId.trim()) {
+      activeCrisisPhaseId = MATH_CONSTANTS.DEFAULT_CRISIS_PHASE;
     }
-    var cleanId = scenarioId.trim();
-    var config = scenarioConfig && typeof scenarioConfig === 'object' ? scenarioConfig : {};
-
-    customScenariosMap[cleanId] = {
-      id: cleanId,
-      category_multipliers: Object.assign({}, config.category_multipliers || {}),
-      tag_multipliers: Object.assign({}, config.tag_multipliers || {})
-    };
-
-    return customScenariosMap[cleanId];
+    return removed;
   }
 
   /**
@@ -457,13 +682,15 @@
    *
    * @param {string} phaseId - Crisis scenario identifier (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom registered ID).
    * @returns {string} The active crisis phase identifier.
+   * @throws {Error} If `phaseId` is empty or does not match a known built-in or registered scenario.
    * @example
    * BarterEngine.setCrisisPhase('economic_reconstruction');
    */
   function setCrisisPhase(phaseId) {
-    if (typeof phaseId === 'string' && phaseId.trim() !== '') {
-      activeCrisisPhaseId = phaseId.trim();
+    if (typeof phaseId !== 'string' || phaseId.trim() === '') {
+      throw new Error('setCrisisPhase requires a non-empty scenario identifier string.');
     }
+    activeCrisisPhaseId = assertKnownScenario(phaseId);
     return activeCrisisPhaseId;
   }
 
@@ -482,13 +709,16 @@
    * Calculates the External Context Modifier (MEC) breakdown for an item given a crisis phase and/or custom modifiers.
    *
    * Specification Rules:
+   * - Multiplicative composition: `MEC = category_multiplier × ∏(matching tag_multipliers) × direct_multiplier`.
    * - In `acute_collapse`, `cat_store_of_value` is strictly multiplied by `0.01x`.
    * - In `economic_reconstruction`, `cat_store_of_value` is strictly multiplied by `5.0x`.
-   * - Functional `tags` on the item receive cumulative or custom multipliers defined by the active scenario.
+   * - Functional `tags` on the item receive cumulative multipliers defined by the active scenario and runtime overrides.
+   * - Unknown/unregistered scenario identifiers throw an explicit `Error` instead of silently falling back to `baseline`.
    *
    * @param {Object} item - Standardized item definition object.
-   * @param {string} [scenarioId] - Crisis phase ID (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom).
-   * @param {Object} [customModifiers] - Optional runtime overrides `{ category_multipliers, tag_multipliers, direct_multiplier }` or flat `{ tag_name: multiplier }`.
+   * @param {string} [scenarioId] - Crisis phase ID (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom). Defaults to `'baseline'` when omitted.
+   * @param {Object} [customModifiers] - Optional runtime overrides `{ category_multipliers, tag_multipliers, direct_multiplier }` and/or flat `{ tag_name: multiplier }`.
+   * @param {Object} [_instanceScenarios] - Internal per-instance custom scenario registry.
    * @returns {{
    *   mec: number,
    *   scenario_id: string,
@@ -497,15 +727,29 @@
    *   applied_tags: Array<{ tag: string, multiplier: number }>
    * }} Detailed External Context Modifier report.
    */
-  function calculateContextModifierDetailed(item, scenarioId, customModifiers) {
+  function calculateContextModifierDetailed(item, scenarioId, customModifiers, _instanceScenarios) {
     if (!item || typeof item !== 'object') {
       throw new Error('calculateContextModifier requires a valid item object.');
     }
 
-    var activeScenarioId =
-      typeof scenarioId === 'string' && scenarioId.trim() !== '' ? scenarioId.trim() : 'baseline';
+    var activeScenarioId = 'baseline';
+    if (scenarioId !== undefined && scenarioId !== null && scenarioId !== '') {
+      if (typeof scenarioId !== 'string' || scenarioId.trim() === '') {
+        throw new Error('scenarioId must be a valid non-empty string when provided.');
+      }
+      activeScenarioId = assertKnownScenario(scenarioId, _instanceScenarios);
+    }
+
     var baseScenario =
-      customScenariosMap[activeScenarioId] || DEFAULT_CONTEXT_SCENARIOS[activeScenarioId] || null;
+      (_instanceScenarios && Object.prototype.hasOwnProperty.call(_instanceScenarios, activeScenarioId)
+        ? _instanceScenarios[activeScenarioId]
+        : null) ||
+      (Object.prototype.hasOwnProperty.call(customScenariosMap, activeScenarioId)
+        ? customScenariosMap[activeScenarioId]
+        : null) ||
+      (Object.prototype.hasOwnProperty.call(DEFAULT_CONTEXT_SCENARIOS, activeScenarioId)
+        ? DEFAULT_CONTEXT_SCENARIOS[activeScenarioId]
+        : null);
 
     var categoryMult = 1.0;
     var tagMult = 1.0;
@@ -527,38 +771,56 @@
       }
     }
 
-    // 2. Apply runtime custom category multiplier override if provided
-    if (
-      customModifiers &&
-      customModifiers.category_multipliers &&
-      typeof customModifiers.category_multipliers[item.category] === 'number'
-    ) {
-      categoryMult = customModifiers.category_multipliers[item.category];
+    // 2. Validate & apply runtime custom modifiers (supports structured keys and flat tag keys simultaneously)
+    var overrideCategoryMap = {};
+    var overrideTagMap = {};
+    var flatTagMap = {};
+    var directMult = 1.0;
+
+    if (customModifiers !== undefined && customModifiers !== null) {
+      if (typeof customModifiers !== 'object' || Array.isArray(customModifiers)) {
+        throw new Error('contextModifiers must be a plain object.');
+      }
+      if (customModifiers.category_multipliers !== undefined) {
+        overrideCategoryMap = validateMultiplierMap(
+          customModifiers.category_multipliers,
+          'contextModifiers.category_multipliers'
+        );
+      }
+      if (customModifiers.tag_multipliers !== undefined) {
+        overrideTagMap = validateMultiplierMap(
+          customModifiers.tag_multipliers,
+          'contextModifiers.tag_multipliers'
+        );
+      }
+      if (customModifiers.direct_multiplier !== undefined) {
+        directMult = validateMultiplierValue(
+          customModifiers.direct_multiplier,
+          'contextModifiers.direct_multiplier'
+        );
+      }
+
+      var customKeys = Object.keys(customModifiers);
+      for (var k = 0; k < customKeys.length; k++) {
+        var key = customKeys[k];
+        if (key === 'category_multipliers' || key === 'tag_multipliers' || key === 'direct_multiplier') {
+          continue;
+        }
+        flatTagMap[key] = validateMultiplierValue(customModifiers[key], 'contextModifiers["' + key + '"]');
+      }
+    }
+
+    if (typeof overrideCategoryMap[item.category] === 'number') {
+      categoryMult = overrideCategoryMap[item.category];
     }
 
     // 3. Apply tag multipliers (avoiding double-penalizing store_of_value in acute_collapse if already 0.01x)
     var mergedTagMap = Object.assign(
       {},
       baseScenario && baseScenario.tag_multipliers ? baseScenario.tag_multipliers : {},
-      customModifiers && customModifiers.tag_multipliers ? customModifiers.tag_multipliers : {}
+      flatTagMap,
+      overrideTagMap
     );
-
-    if (
-      customModifiers &&
-      typeof customModifiers === 'object' &&
-      !customModifiers.tag_multipliers &&
-      !customModifiers.category_multipliers &&
-      !customModifiers.direct_multiplier
-    ) {
-      // Allow flat map of `{ tag_name: multiplier }` in customModifiers for convenience
-      var flatKeys = Object.keys(customModifiers);
-      for (var k = 0; k < flatKeys.length; k++) {
-        var key = flatKeys[k];
-        if (typeof customModifiers[key] === 'number') {
-          mergedTagMap[key] = customModifiers[key];
-        }
-      }
-    }
 
     if (Array.isArray(item.tags)) {
       for (var i = 0; i < item.tags.length; i++) {
@@ -578,11 +840,6 @@
       }
     }
 
-    var directMult =
-      customModifiers && typeof customModifiers.direct_multiplier === 'number'
-        ? customModifiers.direct_multiplier
-        : 1.0;
-
     var finalMec = roundTo(categoryMult * tagMult * directMult, 4);
 
     return {
@@ -600,10 +857,11 @@
    * @param {Object} item - Standardized item definition object.
    * @param {string} [scenarioId] - Crisis phase ID.
    * @param {Object} [customModifiers] - Optional custom tag/category multipliers.
+   * @param {Object} [_instanceScenarios] - Internal per-instance custom scenario registry.
    * @returns {number} Computed External Context Modifier (`MEC`).
    */
-  function calculateContextModifier(item, scenarioId, customModifiers) {
-    return calculateContextModifierDetailed(item, scenarioId, customModifiers).mec;
+  function calculateContextModifier(item, scenarioId, customModifiers, _instanceScenarios) {
+    return calculateContextModifierDetailed(item, scenarioId, customModifiers, _instanceScenarios).mec;
   }
 
   /**
@@ -614,8 +872,9 @@
    * @param {Object} [options] - Valuation options.
    * @param {number} [options.current_lifecycle_remaining] - Real-time remaining shelf life in days (replaces nominal `lifecycle_units`).
    * @param {number} [options.remainingDays] - Alias for `current_lifecycle_remaining` in days.
-   * @param {string} [options.scenario] - Crisis phase ID (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`).
+   * @param {string} [options.scenario] - Crisis phase ID (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom). Defaults to the active crisis phase (`getCrisisPhase()`).
    * @param {Object} [options.contextModifiers] - Custom tag or category multiplier overrides (e.g. `{ antibiotic_systemic: 2.5, hydration: 2.0 }`).
+   * @param {Object} [_instanceScenarios] - Internal per-instance custom scenario registry.
    * @returns {{
    *   item_id: string,
    *   category: string,
@@ -638,7 +897,7 @@
    * });
    * console.log(evaluation.final_score);
    */
-  function evaluateItem(itemOrId, options) {
+  function evaluateItem(itemOrId, options, _instanceScenarios) {
     var item = resolveItemReference(itemOrId);
     var opts = options && typeof options === 'object' ? options : {};
 
@@ -651,7 +910,14 @@
       current_lifecycle_remaining: effectiveLifecycle
     });
 
-    var mecReport = calculateContextModifierDetailed(item, opts.scenario, opts.contextModifiers);
+    var scenarioToUse =
+      opts.scenario !== undefined && opts.scenario !== null && opts.scenario !== ''
+        ? opts.scenario
+        : opts.crisisPhase !== undefined && opts.crisisPhase !== null && opts.crisisPhase !== ''
+        ? opts.crisisPhase
+        : activeCrisisPhaseId;
+
+    var mecReport = calculateContextModifierDetailed(item, scenarioToUse, opts.contextModifiers, _instanceScenarios);
     var finalScore = roundTo(effectiveScoreBase * mecReport.mec, 4);
 
     var depreciationPct =
@@ -743,7 +1009,7 @@
    * );
    * console.log(trade.exchangeRate, trade.exactUnitsPossible, trade.tradeImbalanceWarning);
    */
-  function calculateTrade(offerItemOrId, offerQuantity, requestItemOrId, options) {
+  function calculateTrade(offerItemOrId, offerQuantity, requestItemOrId, options, _instanceScenarios) {
     var resolvedOfferRef = offerItemOrId;
     var resolvedOfferQty = offerQuantity;
     var resolvedRequestRef = requestItemOrId;
@@ -791,28 +1057,43 @@
         ? opts.request_lifecycle_remaining
         : undefined;
 
-    var scenarioToUse = opts.scenario || opts.crisisPhase || undefined;
+    var scenarioToUse =
+      opts.scenario !== undefined && opts.scenario !== null && opts.scenario !== ''
+        ? opts.scenario
+        : opts.crisisPhase !== undefined && opts.crisisPhase !== null && opts.crisisPhase !== ''
+        ? opts.crisisPhase
+        : activeCrisisPhaseId;
 
-    var offerEval = evaluateItem(offerItem, {
-      scenario: scenarioToUse,
-      contextModifiers: opts.contextModifiers,
-      current_lifecycle_remaining: offerLifecycleOverride
-    });
+    var offerEval = evaluateItem(
+      offerItem,
+      {
+        scenario: scenarioToUse,
+        contextModifiers: opts.contextModifiers,
+        current_lifecycle_remaining: offerLifecycleOverride
+      },
+      _instanceScenarios
+    );
 
-    var requestEval = evaluateItem(requestItem, {
-      scenario: scenarioToUse,
-      contextModifiers: opts.contextModifiers,
-      current_lifecycle_remaining: requestLifecycleOverride
-    });
+    var requestEval = evaluateItem(
+      requestItem,
+      {
+        scenario: scenarioToUse,
+        contextModifiers: opts.contextModifiers,
+        current_lifecycle_remaining: requestLifecycleOverride
+      },
+      _instanceScenarios
+    );
 
     var totalOfferScore = roundTo(offerEval.final_score * effectiveOfferQty, 4);
 
-    if (offerEval.final_score <= 0) {
-      var expiredOfferMsg =
-        'Offered item "' + offerItem.id + '" has 0 barter value (expired or zero utility).';
+    if (offerEval.final_score <= 0 || totalOfferScore <= 0) {
+      var isPrecisionFloor = offerEval.final_score > 0 && totalOfferScore <= 0;
+      var expiredOfferMsg = isPrecisionFloor
+        ? 'Offered total value for "' + offerItem.id + '" rounds to 0 pts at 4-decimal precision.'
+        : 'Offered item "' + offerItem.id + '" has 0 barter value (expired or zero utility).';
       return {
         is_executable: false,
-        reason: 'offered_item_expired_or_zero_value',
+        reason: isPrecisionFloor ? 'offered_total_below_precision_threshold' : 'offered_item_expired_or_zero_value',
         scenario_id: offerEval.scenario_id,
         exchangeRate: 0,
         exactUnitsPossible: 0,
@@ -822,7 +1103,7 @@
         offer: {
           item_id: offerItem.id,
           quantity: effectiveOfferQty,
-          unit_score: 0,
+          unit_score: offerEval.final_score,
           total_score: 0
         },
         request: {
@@ -1115,11 +1396,13 @@
    *   indivisible_unit_count: number
    * }} Calculated change settlement options.
    */
-  function calculateChangeOptions(deltaPoints, options) {
+  function calculateChangeOptions(deltaPoints, options, _instanceScenarios) {
     syncGlobalNamespaces();
     var absDelta = Math.abs(Number(deltaPoints) || 0);
     var opts = options && typeof options === 'object' ? options : {};
     var scenarioToUse = opts.scenario || opts.crisisPhase || activeCrisisPhaseId;
+
+    assertKnownScenario(scenarioToUse, _instanceScenarios);
 
     if (absDelta <= 0) {
       return {
@@ -1145,10 +1428,14 @@
         continue;
       }
 
-      var evalReport = evaluateItem(item, {
-        scenario: scenarioToUse,
-        contextModifiers: opts.contextModifiers
-      });
+      var evalReport = evaluateItem(
+        item,
+        {
+          scenario: scenarioToUse,
+          contextModifiers: opts.contextModifiers
+        },
+        _instanceScenarios
+      );
       if (!evalReport || evalReport.final_score <= 0) continue;
 
       var unitScore = evalReport.final_score;
@@ -1491,22 +1778,14 @@
   }
 
   /**
-   * Returns available crisis scenario IDs (built-in presets + custom registered scenarios).
+   * Returns available crisis scenario IDs (built-in presets including `'baseline'` + custom registered scenarios).
    *
    * @returns {Array<string>} Array of scenario identifiers.
    * @example
    * const scenarios = BarterEngine.getAvailableScenarios(); // ['baseline', 'acute_collapse', 'economic_reconstruction']
    */
   function getAvailableScenarios() {
-    var defaultKeys = Object.keys(DEFAULT_CONTEXT_SCENARIOS);
-    var customKeys = Object.keys(customScenariosMap);
-    var combined = defaultKeys.slice();
-    for (var i = 0; i < customKeys.length; i++) {
-      if (combined.indexOf(customKeys[i]) === -1) {
-        combined.push(customKeys[i]);
-      }
-    }
-    return combined;
+    return getAvailableScenariosFromStore(null);
   }
 
   /**
@@ -1519,11 +1798,12 @@
    * @param {string} [options.locale] - Locale code override (defaults to active locale).
    * @param {string} [options.scenario] - Active scenario ID override (defaults to active crisis phase).
    * @param {Object} [options.contextModifiers] - Optional custom tag/category multipliers.
+   * @param {Object} [_instanceScenarios] - Internal per-instance custom scenario registry.
    * @returns {Array<Object>} Complete multi-scenario catalog evaluation array for external apps/APIs.
    * @example
    * const catalogSnapshot = BarterEngine.evaluateCatalog({ locale: 'pt-BR', scenario: 'acute_collapse' });
    */
-  function evaluateCatalog(options) {
+  function evaluateCatalog(options, _instanceScenarios) {
     syncGlobalNamespaces();
     var opts = options && typeof options === 'object' ? options : {};
     var loc =
@@ -1537,23 +1817,37 @@
         ? opts.crisisPhase.trim()
         : activeCrisisPhaseId;
 
+    assertKnownScenario(activeScen, _instanceScenarios);
+
     var sourceItems = getItems(opts.category);
     var results = [];
 
     for (var i = 0; i < sourceItems.length; i++) {
       var item = sourceItems[i];
-      var evBase = evaluateItem(item, {
-        scenario: 'baseline',
-        contextModifiers: opts.contextModifiers
-      });
-      var evAcute = evaluateItem(item, {
-        scenario: 'acute_collapse',
-        contextModifiers: opts.contextModifiers
-      });
-      var evRecon = evaluateItem(item, {
-        scenario: 'economic_reconstruction',
-        contextModifiers: opts.contextModifiers
-      });
+      var evBase = evaluateItem(
+        item,
+        {
+          scenario: 'baseline',
+          contextModifiers: opts.contextModifiers
+        },
+        _instanceScenarios
+      );
+      var evAcute = evaluateItem(
+        item,
+        {
+          scenario: 'acute_collapse',
+          contextModifiers: opts.contextModifiers
+        },
+        _instanceScenarios
+      );
+      var evRecon = evaluateItem(
+        item,
+        {
+          scenario: 'economic_reconstruction',
+          contextModifiers: opts.contextModifiers
+        },
+        _instanceScenarios
+      );
       var evActive =
         activeScen === 'baseline'
           ? evBase
@@ -1561,10 +1855,14 @@
           ? evAcute
           : activeScen === 'economic_reconstruction'
           ? evRecon
-          : evaluateItem(item, {
-              scenario: activeScen,
-              contextModifiers: opts.contextModifiers
-            });
+          : evaluateItem(
+              item,
+              {
+                scenario: activeScen,
+                contextModifiers: opts.contextModifiers
+              },
+              _instanceScenarios
+            );
 
       var hasSubRate = Boolean(item.is_divisible && Number(item.sub_units) > 1);
       var subCount = Number(item.sub_units || 1);
@@ -1620,14 +1918,16 @@
    * @class BarterEngine
    * @classdesc
    * Hybrid SDK class and static namespace for the BarterScore Engine.
-   * Developers can instantiate isolated engine instances via `new BarterEngine(options)`
+   * Developers can instantiate `new BarterEngine(options)` with per-instance isolated
+   * locale (`_locale`), active crisis phase (`_crisisPhase`), and custom scenarios (`_customScenarios`),
    * OR invoke methods directly on `BarterEngine` (e.g., `BarterEngine.calculateTrade(...)`).
+   * Note: The canonical item catalog and locale dictionaries are shared module registries.
    *
    * @param {Object} [options] - Optional initialization configuration.
    * @param {Array<Object>} [options.items] - Initial dataset of standardized items to register.
    * @param {Object<string, Object>} [options.locales] - Map of IETF BCP 47 locale dictionaries (`{ 'en-US': dict }`).
    * @param {string} [options.locale='en-US'] - Initial active locale code (alias: `activeLocale`).
-   * @param {string} [options.crisisPhase='acute_collapse'] - Initial crisis scenario phase (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`).
+   * @param {string} [options.crisisPhase='acute_collapse'] - Initial crisis scenario phase (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom registered ID).
    * @example
    * // Instance usage (Node.js / CommonJS / Bundlers):
    * const { BarterEngine } = require('@barterscoreengine/barterscore');
@@ -1656,11 +1956,33 @@
       }
     }
 
+    this._customScenarios = Object.create(null);
+
     var initialLocale = opts.locale || opts.activeLocale || MATH_CONSTANTS.DEFAULT_LOCALE;
     var initialPhase = opts.crisisPhase || opts.scenario || MATH_CONSTANTS.DEFAULT_CRISIS_PHASE;
 
-    this._locale = typeof initialLocale === 'string' && initialLocale.trim() !== '' ? initialLocale.trim() : MATH_CONSTANTS.DEFAULT_LOCALE;
-    this._crisisPhase = typeof initialPhase === 'string' && initialPhase.trim() !== '' ? initialPhase.trim() : MATH_CONSTANTS.DEFAULT_CRISIS_PHASE;
+    this._locale =
+      typeof initialLocale === 'string' && initialLocale.trim() !== ''
+        ? initialLocale.trim()
+        : MATH_CONSTANTS.DEFAULT_LOCALE;
+    this._crisisPhase =
+      typeof initialPhase === 'string' && initialPhase.trim() !== ''
+        ? assertKnownScenario(initialPhase, this._customScenarios)
+        : MATH_CONSTANTS.DEFAULT_CRISIS_PHASE;
+  }
+
+  function mergeDefinedOptions(defaults, overrides) {
+    var merged = Object.assign({}, defaults);
+    if (overrides && typeof overrides === 'object') {
+      var keys = Object.keys(overrides);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (overrides[k] !== undefined) {
+          merged[k] = overrides[k];
+        }
+      }
+    }
+    return merged;
   }
 
   /**
@@ -1675,8 +1997,8 @@
    * });
    */
   BarterEngine.prototype.evaluateItem = function (itemOrId, options) {
-    var opts = Object.assign({ scenario: this._crisisPhase }, options || {});
-    return evaluateItem(itemOrId, opts);
+    var opts = mergeDefinedOptions({ scenario: this._crisisPhase }, options);
+    return evaluateItem(itemOrId, opts, this._customScenarios);
   };
 
   /**
@@ -1702,11 +2024,11 @@
         offerItemOrId.offerItem !== undefined) &&
       requestItemOrId === undefined
     ) {
-      var mergedObj = Object.assign({ scenario: this._crisisPhase, locale: this._locale }, offerItemOrId);
-      return calculateTrade(mergedObj);
+      var mergedObj = mergeDefinedOptions({ scenario: this._crisisPhase, locale: this._locale }, offerItemOrId);
+      return calculateTrade(mergedObj, undefined, undefined, undefined, this._customScenarios);
     }
-    var opts = Object.assign({ scenario: this._crisisPhase, locale: this._locale }, options || {});
-    return calculateTrade(offerItemOrId, offerQuantity, requestItemOrId, opts);
+    var opts = mergeDefinedOptions({ scenario: this._crisisPhase, locale: this._locale }, options);
+    return calculateTrade(offerItemOrId, offerQuantity, requestItemOrId, opts, this._customScenarios);
   };
 
   /**
@@ -1716,8 +2038,8 @@
    * @returns {Array<Object>} Multi-scenario catalog evaluation array.
    */
   BarterEngine.prototype.evaluateCatalog = function (options) {
-    var opts = Object.assign({ locale: this._locale, scenario: this._crisisPhase }, options || {});
-    return evaluateCatalog(opts);
+    var opts = mergeDefinedOptions({ locale: this._locale, scenario: this._crisisPhase }, options);
+    return evaluateCatalog(opts, this._customScenarios);
   };
 
   /**
@@ -1761,8 +2083,9 @@
   /**
    * Sets the active crisis phase on this instance without mutating other instances.
    *
-   * @param {string} phaseId - Crisis scenario identifier (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`).
+   * @param {string} phaseId - Crisis scenario identifier (`'acute_collapse'`, `'economic_reconstruction'`, `'baseline'`, or custom registered ID).
    * @returns {string} Active crisis phase identifier for this instance.
+   * @throws {Error} If `phaseId` is empty or unknown.
    * @example
    * engine.setCrisisPhase('economic_reconstruction');
    */
@@ -1770,7 +2093,7 @@
     if (typeof phaseId !== 'string' || phaseId.trim() === '') {
       throw new Error('setCrisisPhase requires a non-empty scenario identifier string.');
     }
-    this._crisisPhase = phaseId.trim();
+    this._crisisPhase = assertKnownScenario(phaseId, this._customScenarios);
     return this._crisisPhase;
   };
 
@@ -1781,6 +2104,48 @@
    */
   BarterEngine.prototype.getCrisisPhase = function () {
     return this._crisisPhase || getCrisisPhase();
+  };
+
+  /**
+   * Registers a custom crisis scenario isolated to this `BarterEngine` instance.
+   *
+   * @param {string} scenarioId - Custom semantic scenario identifier.
+   * @param {{ category_multipliers?: Object<string, number>, tag_multipliers?: Object<string, number> }} scenarioConfig
+   * @returns {Object} Registered scenario object.
+   */
+  BarterEngine.prototype.registerContextScenario = function (scenarioId, scenarioConfig) {
+    return registerContextScenarioInStore(this._customScenarios, scenarioId, scenarioConfig);
+  };
+
+  /**
+   * Removes a custom crisis scenario registered on this `BarterEngine` instance.
+   * If the removed scenario is currently active on this instance (and not defined globally),
+   * the instance resets to the default crisis phase (`'acute_collapse'`).
+   *
+   * @param {string} scenarioId - Custom scenario identifier.
+   * @returns {boolean} `true` if removed from this instance, `false` otherwise.
+   */
+  BarterEngine.prototype.unregisterContextScenario = function (scenarioId) {
+    var removed = unregisterContextScenarioInStore(this._customScenarios, scenarioId);
+    if (
+      removed &&
+      typeof scenarioId === 'string' &&
+      this._crisisPhase === scenarioId.trim() &&
+      !isKnownScenario(this._crisisPhase, this._customScenarios)
+    ) {
+      this._crisisPhase = MATH_CONSTANTS.DEFAULT_CRISIS_PHASE;
+    }
+    return removed;
+  };
+
+  /**
+   * Returns available crisis scenario IDs visible to this instance
+   * (built-in presets including `'baseline'`, global custom scenarios, and instance-scoped custom scenarios).
+   *
+   * @returns {Array<string>}
+   */
+  BarterEngine.prototype.getAvailableScenarios = function () {
+    return getAvailableScenariosFromStore(this._customScenarios);
   };
 
   /**
@@ -1797,18 +2162,20 @@
   };
 
   BarterEngine.prototype.registerLocale = registerLocale;
-  BarterEngine.prototype.registerContextScenario = registerContextScenario;
   BarterEngine.prototype.getItemById = getItemById;
   BarterEngine.prototype.getItems = getItems;
-  BarterEngine.prototype.getAvailableScenarios = getAvailableScenarios;
   BarterEngine.prototype.calculateNutritionalIndex = calculateNutritionalIndex;
   BarterEngine.prototype.calculateNutritionalIndexDetailed = calculateNutritionalIndexDetailed;
   BarterEngine.prototype.calculateBaseScore = calculateBaseScore;
-  BarterEngine.prototype.calculateContextModifier = calculateContextModifier;
-  BarterEngine.prototype.calculateContextModifierDetailed = calculateContextModifierDetailed;
+  BarterEngine.prototype.calculateContextModifier = function (item, scenarioId, customModifiers) {
+    return calculateContextModifier(item, scenarioId, customModifiers, this._customScenarios);
+  };
+  BarterEngine.prototype.calculateContextModifierDetailed = function (item, scenarioId, customModifiers) {
+    return calculateContextModifierDetailed(item, scenarioId, customModifiers, this._customScenarios);
+  };
   BarterEngine.prototype.calculateChangeOptions = function (deltaPoints, options) {
-    var opts = Object.assign({ scenario: this._crisisPhase }, options || {});
-    return calculateChangeOptions(deltaPoints, opts);
+    var opts = mergeDefinedOptions({ scenario: this._crisisPhase }, options);
+    return calculateChangeOptions(deltaPoints, opts, this._customScenarios);
   };
 
   // Attach all static properties and methods for direct namespace usage
@@ -1827,6 +2194,7 @@
   BarterEngine.calculateChangeOptions = calculateChangeOptions;
   BarterEngine.registerCustomItems = registerCustomItems;
   BarterEngine.registerContextScenario = registerContextScenario;
+  BarterEngine.unregisterContextScenario = unregisterContextScenario;
   BarterEngine.registerLocale = registerLocale;
   BarterEngine.setLocale = setLocale;
   BarterEngine.getLocale = getLocale;
