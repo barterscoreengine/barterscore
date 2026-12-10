@@ -101,14 +101,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — 离线应急物资估值与易货手册生成器',
-      app_subtitle: '确定性实物易货比价模型与离线交换计算器 (Apache 2.0 开源许可)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: '离线实物易货估值与现场手册',
       validator_status_ok: '数据模型校验 (Validator)：100% 校验通过',
       validator_status_error: '数据模型校验 (Validator)：检测到结构错误',
       validator_items_loaded: '已加载标准物资条目',
       validator_warnings: '警告',
       validator_errors: '错误',
-      label_language: '界面与物资目录语言 (BCP 47)',
+      label_language: '语言',
       label_language_hint: '回退链路：当前所选语言 → en-US → 英文语义 ID',
       label_scenario: '危机阶段环境修正系数 (MEC)',
       btn_print_manual: '打印纸质速查手册',
@@ -130,12 +130,12 @@
       sim_summary_deliver: '己方交出 (出让物资)：',
       sim_summary_receive: '己方收取 (建议交割目标物资)：',
       sim_result_header: '数学等价交换比与交割建议',
-      sim_exchange_rate: '单位等价汇率 (1 出让单位 : X 目标单位)',
-      sim_offer_total_score: '己方出让总价值 (您交出)',
-      sim_request_unit_score: '目标物资单件价值 (1 单位)',
-      sim_exact_quantity: '应得理论精确数量 (目标物资)',
-      sim_recommended_quantity: '建议实际收取数量 (目标物资)',
-      sim_sub_units_equivalent: '应得拆分子单位总量 (目标物资)',
+      sim_exchange_rate: '单位等价比 (1 : X)',
+      sim_offer_total_score: '己方出让总价值',
+      sim_request_unit_score: '目标单件价值',
+      sim_exact_quantity: '理论精确数量',
+      sim_recommended_quantity: '建议收取数量',
+      sim_sub_units_equivalent: '拆分子单位总量',
       sim_imbalance_balanced: '等价交割平衡：无不可分割取整损耗。',
       sim_imbalance_surplus: '您需向对方补付找零（因整件不可拆，您收取的物资价值高于己方报价）',
       sim_imbalance_deficit: '对方需向您退还找零（因整件不可拆，您交出的物资价值高于实收物资）',
@@ -184,7 +184,8 @@
       print_expiry_box_body: '• 准则 A（临期绝对天数）：>90天 = 100%；31–90天 = 75%（扣1/4）；8–30天 = 50%（分值减半）；1–7天 = 25%（仅留1/4）；0天/变质 = 0 分拒收。 • 准则 B（长保质期物资 >90天 按比例折旧）：剩余原厂保质期 50% 约扣减 10% 分值；剩余 25% 约扣减 20% 分值（拟合 log10(V_rem+1) ÷ log10(V_nom+1)）。 • 专业技术服务（101–128）：V 代表服务效果持续期，完整标准服务一律按 100%（1.0x）印制分值结算。',
       print_checklist_box_title: '社区易货交割站安全核验清单与断电必备工具包',
       print_checklist_box_body: '• 断电作业 4 件套：A4 横向打印手册、直尺、太阳能/纽扣计算器（或纸笔）、1 g 精度厨房秤 / 1 ml 量筒。 • 交割铁律：1) 凡真空袋漏气、罐头膨胀生锈、药板泡罩破损一律按 0 分拒收；2) 双方必须确认读取同一阶段列；3) 临期不足 30 天先减半再乘数量；4) 整件尾数差额必须用 g/ml/un 零钱物资结清。',
-      print_change_table_title: '高流通找零物资分值速查表（克 / 毫升 / 单片）— 全部 3 大危机阶段（第8列基准 | 第9列崩溃 | 第10列重建）'
+      print_change_table_title: '高流通找零物资分值速查表（克 / 毫升 / 单片）— 全部 3 大危机阶段（第8列基准 | 第9列崩溃 | 第10列重建）',
+      audit_footer_summary: '离线科学审计数据源与标准目录 (USDA · WHO · 中国药典 · GB · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -512,7 +513,7 @@
         description: '高热值军用级固体炉燃料，燃烧无黑烟、不液化流淌，单块即可煮沸 500 mL 饮用水。'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: '镀铝聚酯薄膜 (Mylar) 急救保温毯 / 太空防寒毯 210 × 130 cm (1 条)',
+        name: '镀铝聚酯薄膜 (BoPET) 急救保温毯 / 太空防寒毯 210 × 130 cm (1 条)',
         description: '反射高达 90% 的人体红外辐射热量，预防失温症、创伤休克低体温并可用于反光求救。'
       },
       tarp_polyethylene_waterproof_3x3m_unit: {

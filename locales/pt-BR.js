@@ -101,14 +101,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — Avaliador de Escambo e Gerador de Manual de Campo',
-      app_subtitle: 'Referência Determinística de Valor Físico e Calculadora de Trocas Offline (Apache 2.0)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: 'Avaliador de Escambo e Manual Offline',
       validator_status_ok: 'Auditoria do Validator: 100% Validado',
       validator_status_error: 'Auditoria do Validator: Erros de Schema Detectados',
       validator_items_loaded: 'Itens Padronizados Carregados',
       validator_warnings: 'Avisos',
       validator_errors: 'Erros',
-      label_language: 'Idioma da Interface e Catálogo (BCP 47)',
+      label_language: 'Idioma',
       label_language_hint: 'Cadeia de Fallback: Idioma Selecionado → en-US → ID Técnico',
       label_scenario: 'Cenário de Crise (Modificador MEC)',
       btn_print_manual: 'Imprimir Manual Físico',
@@ -130,12 +130,12 @@
       sim_summary_deliver: 'Você Entrega (Sua Oferta):',
       sim_summary_receive: 'Você Recebe (Liquidação Recomendada):',
       sim_result_header: 'Paridade Matemática e Liquidação da Troca',
-      sim_exchange_rate: 'Paridade Unitária (1 Ofertado : X Solicitado)',
-      sim_offer_total_score: 'Valor Total da Sua Oferta (Você Entrega)',
-      sim_request_unit_score: 'Valor de 1 Unidade (Item Solicitado)',
-      sim_exact_quantity: 'Qtd. Exata a Receber (Item Solicitado)',
-      sim_recommended_quantity: 'Qtd. Recomendada a Receber (Item Solicitado)',
-      sim_sub_units_equivalent: 'Total Fracionado a Receber (Item Solicitado)',
+      sim_exchange_rate: 'Paridade Unitária (1 : X)',
+      sim_offer_total_score: 'Valor Total da Oferta',
+      sim_request_unit_score: 'Valor Unitário Solicitado',
+      sim_exact_quantity: 'Qtd. Exata a Receber',
+      sim_recommended_quantity: 'Qtd. Recomendada',
+      sim_sub_units_equivalent: 'Total Fracionado',
       sim_imbalance_balanced: 'Troca Equilibrada: Sem perda por indivisibilidade.',
       sim_imbalance_surplus: 'VOCÊ DEVE TROCO À CONTRAPARTE (Você Recebe Valor a Mais por Indivisibilidade)',
       sim_imbalance_deficit: 'A CONTRAPARTE DEVE TROCO A VOCÊ (Você Entrega Valor a Mais por Indivisibilidade)',
@@ -184,7 +184,8 @@
       print_expiry_box_body: '• Protocolo A (Vencimento Próximo): >90d = 100%; 31–90d = 75% (−1/4); 8–30d = 50% (Metade do Valor); 1–7d = 25% (1/4 do Valor); 0d/Vencido = 0 pts (Recusar). • Protocolo B (Proporcional para Longa Duração >90d): 50% da validade de fábrica restante ≈ −10% no score; 25% da validade de fábrica restante ≈ −20% no score (aproxima log10(V_rest+1) ÷ log10(V_nom+1)). • Serviços Essenciais (101–128): V é a durabilidade do serviço; use sempre 100% (1,0x) do score impresso para serviços completos.',
       print_checklist_box_title: 'Checklist de Inspeção para Postos de Escambo e Kit Analógico de Blackout',
       print_checklist_box_body: '• Kit Analógico Necessário: Tabela A4 Paisagem impressa, Régua reta, Calculadora de bolso (ou lápis/papel) e Balança de 1 g / Copo graduado de 1 ml. • Regras de Segurança: 1) Recuse vácuo violado, latas estufadas/enferrujadas ou blísteres rompidos (0 pts); 2) Confirme que ambos leem a mesma coluna de situação; 3) Aplique o desconto de 50% (<30 dias) antes de multiplicar a quantidade; 4) Sempre liquide sobras de indivisíveis em g/ml/un.',
-      print_change_table_title: 'Tabela Pronta de Consulta Rápida de Troco em Gramas / mL / Unidades — As 3 Situações de Crise (Col 8 Base | Col 9 Colapso | Col 10 Reconstrução)'
+      print_change_table_title: 'Tabela Pronta de Consulta Rápida de Troco em Gramas / mL / Unidades — As 3 Situações de Crise (Col 8 Base | Col 9 Colapso | Col 10 Reconstrução)',
+      audit_footer_summary: 'Fontes Científicas e Normas Offline (USDA · OMS · ANVISA · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -496,7 +497,7 @@
         description: 'Fornece até 3.000 acendimentos instantâneos; mesmo após o término do gás, a roda de ferrocério gera faíscas para iscas.'
       },
       ferrocerium_ignition_rod_8mm_unit: {
-        name: 'Pederneira de Ferrocério Maciço 8 mm comRaspador de Aço Carbono (1 Unidade)',
+        name: 'Pederneira de Ferrocério Maciço 8 mm com Raspador de Aço Carbono (1 Unidade)',
         description: 'Bastão pirofórico à prova d’água que projeta faíscas a 3.000 °C em qualquer clima para mais de 10.000 ignições.'
       },
       matches_waterproof_safety_box_40un: {
@@ -512,7 +513,7 @@
         description: 'Queima limpa, sem fumaça visível e sem derreter, ideal para ferver 500 mL de água ou aquecer rações discretamente.'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: 'Manta Térmica Aluminizada de Emergência (Poliéster Metalizado Mylar 210 x 130 cm) (1 Unidade)',
+        name: 'Manta Térmica Aluminizada de Emergência (Poliéster Metalizado BoPET 210 x 130 cm) (1 Unidade)',
         description: 'Reflete até 90% do calor radiante corporal, prevenindo hipotermia em feridos, abrigos improvisados e sinalização visual.'
       },
       tarp_polyethylene_waterproof_3x3m_unit: {
@@ -534,7 +535,7 @@
         description: 'Serra manual ultraleve para corte rápido de galhos, caibros de abrigo e materiais plásticos ou ósseos.'
       },
       tape_cloth_adhesive_waterproof_48mm_10m: {
-        name: 'Fita Adesiva Entretelada Impermeável de Alta Resistência (Cloth Tape) 48 mm x 10 m (1 Rolo)',
+        name: 'Fita Adesiva Entretelada Impermeável de Alta Resistência 48 mm x 10 m (1 Rolo)',
         description: 'Fita estrutural revestida em polietileno com trama têxtil para vedação de lonas, botas, mangueiras e reparos de emergência.'
       },
       cord_nylon_kernmantle_550lb_10m: {

@@ -101,14 +101,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — Offline Field Valuation & Manual Generator',
-      app_subtitle: 'Deterministic Physical Barter Reference & Exchange Calculator (Apache 2.0)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: 'Offline Barter Valuation & Field Manual',
       validator_status_ok: 'Schema Validator Audit: 100% Validated',
       validator_status_error: 'Schema Validator Audit: Validation Errors Detected',
       validator_items_loaded: 'Standardized Items Loaded',
       validator_warnings: 'Warnings',
       validator_errors: 'Errors',
-      label_language: 'Interface & Catalog Language (BCP 47)',
+      label_language: 'Language',
       label_language_hint: 'Fallback Chain: Selected Locale → en-US → Technical ID',
       label_scenario: 'Crisis Phase Context (MEC)',
       btn_print_manual: 'Print Field Manual',
@@ -130,12 +130,12 @@
       sim_summary_deliver: 'You Deliver (Offer):',
       sim_summary_receive: 'You Receive (Recommended Settlement):',
       sim_result_header: 'Calculated Barter Parity & Settlement',
-      sim_exchange_rate: 'Unit Parity Ratio (1 Offered : X Requested)',
-      sim_offer_total_score: 'Total Offered Value (You Deliver)',
-      sim_request_unit_score: '1 Unit Value (Requested Item)',
-      sim_exact_quantity: 'Exact Qty to Receive (Requested Item)',
-      sim_recommended_quantity: 'Recommended Qty to Receive (Requested Item)',
-      sim_sub_units_equivalent: 'Total Portioned Amount to Receive (Requested Item)',
+      sim_exchange_rate: 'Unit Parity (1 : X)',
+      sim_offer_total_score: 'Total Offered Value',
+      sim_request_unit_score: 'Requested Unit Value',
+      sim_exact_quantity: 'Exact Qty to Receive',
+      sim_recommended_quantity: 'Recommended Qty',
+      sim_sub_units_equivalent: 'Portioned Amount',
       sim_imbalance_balanced: 'Balanced Settlement: Zero indivisibility loss.',
       sim_imbalance_surplus: 'YOU OWE CHANGE TO THE COUNTERPARTY (Indivisibility Surplus Received by You)',
       sim_imbalance_deficit: 'THE COUNTERPARTY OWES CHANGE TO YOU (Indivisibility Credit Owed to You)',
@@ -184,7 +184,8 @@
       print_expiry_box_body: '• Protocol A (Near Expiration): >90d = 100%; 31–90d = 75% (−1/4); 8–30d = 50% (Half Value); 1–7d = 25% (1/4 Value); 0d/Spoiled = 0 pts (Reject). • Protocol B (Proportional Long-Life Goods >90d): 50% of factory shelf life remaining ≈ −10% score; 25% of factory life remaining ≈ −20% score (approximates log10(V_rem+1) ÷ log10(V_nom+1)). • Essential Services (101–128): V is outcome durability; always use 100% (1.0x) of printed score for full standard services.',
       print_checklist_box_title: 'Community Trade Post Inspection Checklist & Required Blackout Kit',
       print_checklist_box_body: '• Required Analog Kit: Printed A4 Landscape Schedule, Straightedge Ruler, Pocket Calculator (or pencil/paper), and 1 g Kitchen Scale / 1 ml Graduated Cylinder. • Safety Rules: 1) Reject punctured vacuum seals, bloated/rusted cans, or broken pharmaceutical blisters (0 pts); 2) Confirm both parties read from the same scenario column; 3) Apply <30d half-value discount before multiplying quantity; 4) Always settle indivisible remainders in g/ml/un.',
-      print_change_table_title: 'Pre-Calculated Fractional Change Lookup Table — All 3 Crisis Scenarios (Col 8 Base | Col 9 Acute | Col 10 Recon)'
+      print_change_table_title: 'Pre-Calculated Fractional Change Lookup Table — All 3 Crisis Scenarios (Col 8 Base | Col 9 Acute | Col 10 Recon)',
+      audit_footer_summary: 'Offline Audit Sources & Standards (USDA · WHO · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -267,7 +268,7 @@
       },
       water_potable_sealed_1000ml: {
         name: 'Factory-Sealed Potable Drinking Water (1000 mL PET Bottle)',
-        description: 'Microbiologically safe饮用 water for immediate hydration and reconstitution of oral medications.'
+        description: 'Microbiologically safe drinking water for immediate hydration and reconstitution of oral medications.'
       },
 
       // 2. cat_critical_nutrition (5)
@@ -512,7 +513,7 @@
         description: 'High-energy density solid stove fuel burning without smoke or liquefaction to boil 500 mL of water.'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: 'Aluminized Polyethylene Terephthalate (Mylar) Emergency Space Blanket 210 x 130 cm (1 Unit)',
+        name: 'Aluminized Polyethylene Terephthalate (BoPET) Emergency Space Blanket 210 x 130 cm (1 Unit)',
         description: 'Reflects up to 90% of radiated body heat to prevent hypothermia in trauma and exposure casualties.'
       },
       tarp_polyethylene_waterproof_3x3m_unit: {
@@ -543,7 +544,7 @@
       },
       steel_wool_fine_grade_0000_pad_unit: {
         name: 'Super-Fine Grade #0000 Carbon Steel Wool Pad (1 Pad)',
-        description: 'Fine metallic filaments that ignite instantly upon contact with a 9V/AA battery atau ferrocerium spark, plus metal scouring.'
+        description: 'Fine metallic filaments that ignite instantly upon contact with a 9V/AA battery or ferrocerium spark, plus metal scouring.'
       },
       needle_sewing_heavy_steel_with_thread_10m: {
         name: 'Heavy-Duty Canvas/Leather Steel Repair Needle with 10 m Waxed Polyester Thread (1 Kit)',

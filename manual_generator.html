@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BarterScore Engine — Offline Field Valuation &amp; Manual Generator</title>
+  <title>BarterScore Engine — Offline Barter Valuation</title>
   <style>
     /* ==========================================================================
        BarterScore Engine - Offline Tactical Screen & Print Stylesheet
@@ -123,13 +123,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
+      gap: 10px;
+      padding: 6px 12px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 12px;
+      margin-bottom: 14px;
+      font-size: 11px;
     }
 
     .validator-banner.status-ok {
@@ -565,6 +565,42 @@
       margin-top: 1px;
     }
 
+    /* Collapsible Offline Audit Footer & License Bar */
+    .audit-footer {
+      margin-top: 28px;
+      padding: 10px 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .audit-footer summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .audit-footer summary:hover {
+      color: var(--text-primary);
+    }
+
+    .audit-footer-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      line-height: 1.65;
+    }
+
+    .license-footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     .print-only-header,
     .print-only-guide {
       display: none;
@@ -839,8 +875,8 @@
     <!-- Top Navigation & Action Bar -->
     <header class="top-header">
       <div>
-        <h1 id="uiAppTitle" class="brand-title">BarterScore Engine — Offline Field Valuation &amp; Manual Generator</h1>
-        <p id="uiAppSubtitle" class="brand-subtitle">Deterministic Physical Barter Reference &amp; Exchange Calculator (Apache 2.0)</p>
+        <h1 id="uiAppTitle" class="brand-title">BarterScore Engine</h1>
+        <p id="uiAppSubtitle" class="brand-subtitle">Offline Barter Valuation &amp; Field Manual</p>
       </div>
       <div class="header-actions no-print">
         <button type="button" id="btnPrintManual" class="btn btn-primary">Print Field Manual</button>
@@ -848,7 +884,7 @@
     </header>
 
     <!-- Validator Diagnostic Banner -->
-    <section id="validatorBanner" class="validator-banner status-ok" aria-live="polite">
+    <section id="validatorBanner" class="validator-banner status-ok no-print" aria-live="polite">
       <div id="validatorStatusText" class="validator-status-text">Schema Validator Audit: 100% Validated</div>
       <div id="validatorMetricsText" class="validator-metrics mono-num"></div>
     </section>
@@ -859,18 +895,17 @@
     <!-- Language & Crisis Scenario Controls -->
     <section class="control-grid no-print">
       <div class="control-panel">
-        <label for="selectLocale" id="labelLanguage" class="field-label">Interface &amp; Catalog Language (BCP 47)</label>
+        <label for="selectLocale" id="labelLanguage" class="field-label">Language</label>
         <select id="selectLocale" class="field-select mono-num">
-          <option value="en-US">en-US — English (United States) [WHO-INN / USP / Codex]</option>
-          <option value="pt-BR">pt-BR — Português (Brasil) [DCB-ANVISA / TBCA-TACO]</option>
-          <option value="es-ES">es-ES — Español (España / Internacional) [DOE-AEMPS / Codex]</option>
-          <option value="fr-FR">fr-FR — Français (France / International) [DCI-ANSM / ANSES-Ciqual]</option>
-          <option value="ru-RU">ru-RU — Русский (Россия / Международный) [МНН-ГРЛС / ГОСТ]</option>
-          <option value="sw-KE">sw-KE — Kiswahili (Kenya / Afrika Mashariki) [KEML-PPB / KEBS-KFCT]</option>
-          <option value="ar-SA">ar-SA — العربية (المملكة العربية السعودية / الشرق الأوسط) [SFDA / SASO-GSO]</option>
-          <option value="zh-Hans">zh-Hans — 简体中文 (中华人民共和国药典 / GB)</option>
+          <option value="en-US">en-US — English (US)</option>
+          <option value="pt-BR">pt-BR — Português (Brasil)</option>
+          <option value="es-ES">es-ES — Español</option>
+          <option value="fr-FR">fr-FR — Français</option>
+          <option value="ru-RU">ru-RU — Русский</option>
+          <option value="sw-KE">sw-KE — Kiswahili (Kenya)</option>
+          <option value="ar-SA">ar-SA — العربية</option>
+          <option value="zh-Hans">zh-Hans — 简体中文</option>
         </select>
-        <p id="localeFallbackHint" class="field-hint mono-num">Fallback Chain: Selected Locale → en-US → Technical ID</p>
       </div>
 
       <div class="control-panel">
@@ -887,10 +922,7 @@
     <!-- Bilateral Barter Exchange & Divisibility Simulator -->
     <section class="simulator-section no-print">
       <div class="section-header">
-        <div>
-          <h2 id="simTitle" class="section-title">Bilateral Barter Exchange &amp; Divisibility Simulator</h2>
-          <p id="simSubtitle" class="section-subtitle">Calculates exact parity ratios, real-time shelf-life depreciation, and atomic indivisibility alerts.</p>
-        </div>
+        <h2 id="simTitle" class="section-title">Bilateral Barter Exchange &amp; Divisibility Simulator</h2>
       </div>
 
       <div class="sim-columns">
@@ -949,32 +981,32 @@
 
         <div class="sim-kpi-grid">
           <div class="sim-kpi-item">
-            <div id="kpiLabelRate" class="sim-kpi-label">Unit Parity Ratio (1 Offered : X Requested)</div>
+            <div id="kpiLabelRate" class="sim-kpi-label">Unit Parity (1 : X)</div>
             <div id="kpiValueRate" class="sim-kpi-value mono-num">—</div>
             <div id="kpiSubRate" class="sim-kpi-sub"></div>
           </div>
           <div class="sim-kpi-item">
-            <div id="kpiLabelOfferTotal" class="sim-kpi-label">Total Offered Value (You Deliver)</div>
+            <div id="kpiLabelOfferTotal" class="sim-kpi-label">Total Offered Value</div>
             <div id="kpiValueOfferTotal" class="sim-kpi-value mono-num">—</div>
             <div id="kpiSubOfferTotal" class="sim-kpi-sub"></div>
           </div>
           <div class="sim-kpi-item">
-            <div id="kpiLabelReqUnit" class="sim-kpi-label">1 Unit Value (Requested Item)</div>
+            <div id="kpiLabelReqUnit" class="sim-kpi-label">Requested Unit Value</div>
             <div id="kpiValueReqUnit" class="sim-kpi-value mono-num">—</div>
             <div id="kpiSubReqUnit" class="sim-kpi-sub"></div>
           </div>
           <div class="sim-kpi-item">
-            <div id="kpiLabelExactQty" class="sim-kpi-label">Exact Qty to Receive (Requested Item)</div>
+            <div id="kpiLabelExactQty" class="sim-kpi-label">Exact Qty to Receive</div>
             <div id="kpiValueExactQty" class="sim-kpi-value mono-num">—</div>
             <div id="kpiSubExactQty" class="sim-kpi-sub"></div>
           </div>
           <div class="sim-kpi-item">
-            <div id="kpiLabelRecQty" class="sim-kpi-label">Recommended Qty to Receive (Requested Item)</div>
+            <div id="kpiLabelRecQty" class="sim-kpi-label">Recommended Qty</div>
             <div id="kpiValueRecQty" class="sim-kpi-value mono-num score-highlight">—</div>
             <div id="kpiSubRecQty" class="sim-kpi-sub"></div>
           </div>
           <div class="sim-kpi-item">
-            <div id="kpiLabelSubUnits" class="sim-kpi-label">Total Portioned Amount to Receive (Requested Item)</div>
+            <div id="kpiLabelSubUnits" class="sim-kpi-label">Portioned Amount</div>
             <div id="kpiValueSubUnits" class="sim-kpi-value mono-num">—</div>
             <div id="kpiSubSubUnits" class="sim-kpi-sub"></div>
           </div>
@@ -1009,51 +1041,56 @@
     </section>
 
     <!-- Official Scientific & Regulatory Sources Directory (100% Self-Contained Offline Snapshot) -->
-    <section style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #1e293b; font-size: 11px; color: #94a3b8;">
-      <div style="font-weight: 700; color: #e2e8f0; margin-bottom: 6px;">
-        Offline Audit Dossier (<code>audit_sources/</code>) &amp; Official Document Identifiers (100% Self-Contained Offline Verification — <code>window.BarterCore.AuditSources</code>)
+    <details class="audit-footer no-print">
+      <summary id="auditFooterSummary">Offline Audit Sources &amp; Standards (USDA · WHO · IEC · ISO · Sphere)</summary>
+      <div class="audit-footer-body">
+        <div style="font-weight: 700; color: #e2e8f0; margin-bottom: 6px;">
+          Offline Audit Dossier (<code>audit_sources/</code>) &amp; Official Document Identifiers (100% Self-Contained Offline Verification — <code>window.BarterCore.AuditSources</code>)
+        </div>
+        <div>
+          <strong>Physical Meaning of 1 BarterScore Point (1 pt):</strong> 1 Effective Survival Kilocalorie (<code>E × IN = 1</code>) per unit of Gravimetric-Volumetric Burden (<code>P + Vol + 0.1 = 1.0</code>) across 1 Logarithmic Decade of Shelf Life (<code>log10(V + 1) = 1.0</code> at <code>V = 9 days</code>) with neutral readiness (<code>CP = 1.0, FP = 1.0, Frag = 1.0</code>). Full decimal-step rubric archived locally in <code>audit_sources/OFFLINE_AUDIT_DOSSIER.md</code> and <code>window.BarterCore.AuditSources</code>.<br />
+          <strong>Nutrition &amp; Exact USDA FDC Records (E, IN):</strong>
+          <span style="color: #34d399;">USDA FDC ID 169756 / NDB 20444 (White Rice Raw: 365 kcal/100g)</span> ·
+          <span style="color: #34d399;">USDA FDC ID 173734 / 175193 (Dry Beans Raw: 329–341 kcal/100g)</span> ·
+          <span style="color: #34d399;">FDC ID 169640 (Honey: 304 kcal/100g)</span> ·
+          <span style="color: #34d399;">FDC ID 169655 (Sucrose: 387 kcal/100g)</span> ·
+          <span style="color: #34d399;">FDC ID 171411 (Vegetable Oil: 884 kcal/100g)</span> ·
+          <span style="color: #34d399;">TBCA/USP</span> ·
+          <span style="color: #34d399;">TACO/UNICAMP 4th Ed.</span><br />
+          <strong>Pharmaceuticals, ORS &amp; Trauma (Exact WHO / FDA Codes):</strong>
+          <span style="color: #34d399;">WHO EML 23rd List (WHO/MHP/HPS/EML/2023.02 — ATC: J01CA04 Amoxicillin 500mg, J01MA02 Ciprofloxacin 500mg, J01FA10 Azithromycin 500mg, N02BE01 Paracetamol 500mg)</span> ·
+          <span style="color: #34d399;">WHO/UNICEF ORS (Doc WHO/FCH/CAH/06.1: 20.5g/L, 245 mOsm/L)</span> ·
+          <span style="color: #34d399;">WHO GDWQ ISBN 978-92-4-154995-0 (NaDCC 67mg / 20L Jerrycan)</span> ·
+          <span style="color: #34d399;">DoD CoTCCC Trauma Guidelines</span> ·
+          <span style="color: #34d399;">FDA KI Guidance Dec 2001 (130mg Adult Thyroid Blocking)</span><br />
+          <strong>WASH, Pharmacopoeias &amp; Physical Commodity Standards:</strong>
+          <span style="color: #34d399;">Sphere Handbook WASH Std 2.1 (15L/day total; 2.5–3L/day survival drinking)</span> ·
+          <span style="color: #34d399;">USP (en-US)</span> ·
+          <span style="color: #34d399;">DCB/ANVISA (pt-BR)</span> ·
+          <span style="color: #34d399;">DOE/AEMPS (es-ES)</span> ·
+          <span style="color: #34d399;">DCI/ANSM &amp; Pharmacopée Française (fr-FR)</span> ·
+          <span style="color: #34d399;">МНН/ГРЛС &amp; ГФ РФ XV (ru-RU)</span> ·
+          <span style="color: #34d399;">KEML/PPB Kenya &amp; KEBS (sw-KE)</span> ·
+          <span style="color: #34d399;">SFDA &amp; SASO/GSO (ar-SA)</span> ·
+          <span style="color: #34d399;">Chinese Pharmacopoeia ChP (zh-Hans)</span> ·
+          <span style="color: #34d399;">IEC 60086-2 / IEC 61960-3 (LR6, LR03, INR18650)</span> ·
+          <span style="color: #34d399;">NIOSH 42 CFR Part 84 (N95)</span> ·
+          <span style="color: #34d399;">LBMA 999.0 Fine Bullion (ISO 4217 XAU/XAG)</span><br />
+          <strong>Essential Human Services &amp; Specialized Labor (Items 101–128 — Method &amp; Standards):</strong>
+          Method: <code>E</code> = Biological Caloric Deficit Prevented / Metabolic Labor Saved (<code>EEB</code>); <code>P &amp; Vol</code> = Marginal Per-Procedure Consumable &amp; Instrument Wear Burden (<code>0.08–0.30 kg</code> / <code>0.10–0.35 L</code>); <code>V</code> = Effective Outcome Durability / Recurrence Interval (<code>7–3650 days</code>) ·
+          <span style="color: #34d399;">WHO IMEESC (ISBN 92-4-154575-5) &amp; ICRC War Surgery (Trauma/Orthopedics)</span> ·
+          <span style="color: #34d399;">WHO/UNFPA/UNICEF IMPAC (ISBN 978-92-4-156549-3 Obstetrics) &amp; WHO BPOC (Dental)</span> ·
+          <span style="color: #34d399;">Sphere WASH Std 2.1/3.1/4.1 &amp; RWSN Afridev/India Mark II (Wells &amp; Sanitation)</span> ·
+          <span style="color: #34d399;">IEC 62446-1 / IEEE 450 / ISO 8528 / ITU-R (Solar PV, Generators &amp; RF Comms)</span> ·
+          <span style="color: #34d399;">ILO ISCO-08 &amp; ISO 8996:2021 / ISO 19867-1 (Metallurgy, Carpentry, Masonry, Cobbling, Security &amp; 25kg/5km Portage)</span> ·
+          <span style="color: #34d399;">FAO LEGS / FAO QDS / Codex CAC/RCP 52-2003 (Veterinary, Grafting/Seeds &amp; Food Preservation)</span> ·
+          <span style="color: #34d399;">IEEE 802.11s / ISO/IEC 27037 / IPC-7711/7721 / IEC 61131-3 (Off-Grid Mesh IT, Data Recovery, Microsoldering &amp; Automation)</span> ·
+          <span style="color: #34d399;">UNESCO ISCED / WHO-ICRC BEC / ISO 17100:2015 (Technical Literacy, Applied Math, Combat Medicine &amp; Translation)</span>
+        </div>
       </div>
-      <div style="line-height: 1.65;">
-        <strong>Physical Meaning of 1 BarterScore Point (1 pt):</strong> 1 Effective Survival Kilocalorie (<code>E × IN = 1</code>) per unit of Gravimetric-Volumetric Burden (<code>P + Vol + 0.1 = 1.0</code>) across 1 Logarithmic Decade of Shelf Life (<code>log10(V + 1) = 1.0</code> at <code>V = 9 days</code>) with neutral readiness (<code>CP = 1.0, FP = 1.0, Frag = 1.0</code>). Full decimal-step rubric archived locally in <code>audit_sources/OFFLINE_AUDIT_DOSSIER.md</code> and <code>window.BarterCore.AuditSources</code>.<br />
-        <strong>Nutrition &amp; Exact USDA FDC Records (E, IN):</strong>
-        <span style="color: #34d399;">USDA FDC ID 169756 / NDB 20444 (White Rice Raw: 365 kcal/100g)</span> ·
-        <span style="color: #34d399;">USDA FDC ID 173734 / 175193 (Dry Beans Raw: 329–341 kcal/100g)</span> ·
-        <span style="color: #34d399;">FDC ID 169640 (Honey: 304 kcal/100g)</span> ·
-        <span style="color: #34d399;">FDC ID 169655 (Sucrose: 387 kcal/100g)</span> ·
-        <span style="color: #34d399;">FDC ID 171411 (Vegetable Oil: 884 kcal/100g)</span> ·
-        <span style="color: #34d399;">TBCA/USP</span> ·
-        <span style="color: #34d399;">TACO/UNICAMP 4th Ed.</span><br />
-        <strong>Pharmaceuticals, ORS &amp; Trauma (Exact WHO / FDA Codes):</strong>
-        <span style="color: #34d399;">WHO EML 23rd List (WHO/MHP/HPS/EML/2023.02 — ATC: J01CA04 Amoxicillin 500mg, J01MA02 Ciprofloxacin 500mg, J01FA10 Azithromycin 500mg, N02BE01 Paracetamol 500mg)</span> ·
-        <span style="color: #34d399;">WHO/UNICEF ORS (Doc WHO/FCH/CAH/06.1: 20.5g/L, 245 mOsm/L)</span> ·
-        <span style="color: #34d399;">WHO GDWQ ISBN 978-92-4-154995-0 (NaDCC 67mg / 20L Jerrycan)</span> ·
-        <span style="color: #34d399;">DoD CoTCCC Trauma Guidelines</span> ·
-        <span style="color: #34d399;">FDA KI Guidance Dec 2001 (130mg Adult Thyroid Blocking)</span><br />
-        <strong>WASH, Pharmacopoeias &amp; Physical Commodity Standards:</strong>
-        <span style="color: #34d399;">Sphere Handbook WASH Std 2.1 (15L/day total; 2.5–3L/day survival drinking)</span> ·
-        <span style="color: #34d399;">USP (en-US)</span> ·
-        <span style="color: #34d399;">DCB/ANVISA (pt-BR)</span> ·
-        <span style="color: #34d399;">DOE/AEMPS (es-ES)</span> ·
-        <span style="color: #34d399;">DCI/ANSM &amp; Pharmacopée Française (fr-FR)</span> ·
-        <span style="color: #34d399;">МНН/ГРЛС &amp; ГФ РФ XV (ru-RU)</span> ·
-        <span style="color: #34d399;">KEML/PPB Kenya &amp; KEBS (sw-KE)</span> ·
-        <span style="color: #34d399;">SFDA &amp; SASO/GSO (ar-SA)</span> ·
-        <span style="color: #34d399;">Chinese Pharmacopoeia ChP (zh-Hans)</span> ·
-        <span style="color: #34d399;">IEC 60086-2 / IEC 61960-3 (LR6, LR03, INR18650)</span> ·
-        <span style="color: #34d399;">NIOSH 42 CFR Part 84 (N95)</span> ·
-        <span style="color: #34d399;">LBMA 999.0 Fine Bullion (ISO 4217 XAU/XAG)</span><br />
-        <strong>Essential Human Services &amp; Specialized Labor (Items 101–128 — Method &amp; Standards):</strong>
-        Method: <code>E</code> = Biological Caloric Deficit Prevented / Metabolic Labor Saved (<code>EEB</code>); <code>P &amp; Vol</code> = Marginal Per-Procedure Consumable &amp; Instrument Wear Burden (<code>0.08–0.30 kg</code> / <code>0.10–0.35 L</code>); <code>V</code> = Effective Outcome Durability / Recurrence Interval (<code>7–3650 days</code>) ·
-        <span style="color: #34d399;">WHO IMEESC (ISBN 92-4-154575-5) &amp; ICRC War Surgery (Trauma/Orthopedics)</span> ·
-        <span style="color: #34d399;">WHO/UNFPA/UNICEF IMPAC (ISBN 978-92-4-156549-3 Obstetrics) &amp; WHO BPOC (Dental)</span> ·
-        <span style="color: #34d399;">Sphere WASH Std 2.1/3.1/4.1 &amp; RWSN Afridev/India Mark II (Wells &amp; Sanitation)</span> ·
-        <span style="color: #34d399;">IEC 62446-1 / IEEE 450 / ISO 8528 / ITU-R (Solar PV, Generators &amp; RF Comms)</span> ·
-        <span style="color: #34d399;">ILO ISCO-08 &amp; ISO 8996:2021 / ISO 19867-1 (Metallurgy, Carpentry, Masonry, Cobbling, Security &amp; 25kg/5km Portage)</span> ·
-        <span style="color: #34d399;">FAO LEGS / FAO QDS / Codex CAC/RCP 52-2003 (Veterinary, Grafting/Seeds &amp; Food Preservation)</span> ·
-        <span style="color: #34d399;">IEEE 802.11s / ISO/IEC 27037 / IPC-7711/7721 / IEC 61131-3 (Off-Grid Mesh IT, Data Recovery, Microsoldering &amp; Automation)</span> ·
-        <span style="color: #34d399;">UNESCO ISCED / WHO-ICRC BEC / ISO 17100:2015 (Technical Literacy, Applied Math, Combat Medicine &amp; Translation)</span>
-      </div>
-    </section>
+    </details>
+
+    <footer class="license-footer mono-num no-print">BarterScore Engine v1.1.0 · Apache 2.0</footer>
   </div>
 
   <!-- Pure Vanilla JavaScript Application Controller -->
@@ -1175,7 +1212,9 @@
         if (Validator && typeof Validator.validateLocale === 'function') {
           for (var l = 0; l < loadedLocales.length; l++) {
             var locCode = loadedLocales[l];
-            var locReport = Validator.validateLocale(BarterCore.Locales[locCode], currentItems, locCode);
+            var locReport = Validator.validateLocale(BarterCore.Locales[locCode], currentItems, locCode, {
+              referenceLocale: BarterCore.Locales && BarterCore.Locales['en-US']
+            });
             if (locReport && Array.isArray(locReport.errors)) {
               for (var eIdx = 0; eIdx < locReport.errors.length; eIdx++) {
                 allErrors.push('[' + locCode + '] ' + locReport.errors[eIdx]);
@@ -1190,10 +1229,10 @@
         }
 
         if (report.is_valid && allErrors.length === 0) {
-          bannerEl.className = 'validator-banner status-ok';
+          bannerEl.className = 'validator-banner status-ok no-print';
           statusTextEl.textContent = uiText('validator_status_ok', 'Schema Validator Audit: 100% Validated');
         } else {
-          bannerEl.className = 'validator-banner status-error';
+          bannerEl.className = 'validator-banner status-error no-print';
           statusTextEl.textContent =
             uiText('validator_status_error', 'Schema Validator Audit: Validation Errors Detected') +
             ' (' +
@@ -1202,29 +1241,27 @@
         }
 
         metricsEl.innerHTML =
-          '<span>' +
-          escapeHtml(uiText('validator_items_loaded', 'Standardized Items Loaded')) +
-          ': <strong>' +
+          '<span><strong>' +
           report.valid_items +
           '/' +
           report.total_items +
           '</strong></span>' +
           '<span class="sep-dot">·</span>' +
-          '<span>' +
-          escapeHtml(uiText('validator_warnings', 'Warnings')) +
-          ': <strong>' +
+          '<span><strong>' +
           allWarnings.length +
-          '</strong></span>' +
+          '</strong> ' +
+          escapeHtml(uiText('validator_warnings', 'Warnings')) +
+          '</span>' +
           '<span class="sep-dot">·</span>' +
-          '<span>' +
-          escapeHtml(uiText('validator_errors', 'Errors')) +
-          ': <strong>' +
+          '<span><strong>' +
           allErrors.length +
-          '</strong></span>' +
+          '</strong> ' +
+          escapeHtml(uiText('validator_errors', 'Errors')) +
+          '</span>' +
           '<span class="sep-dot">·</span>' +
-          '<span>Locales: <strong>' +
-          escapeHtml(loadedLocales.join(', ')) +
-          '</strong></span>';
+          '<span><strong>' +
+          loadedLocales.length +
+          '</strong> locales</span>';
       }
 
       function updateStaticLabels() {
@@ -1236,11 +1273,11 @@
 
         document.getElementById('uiAppTitle').textContent = uiText(
           'app_title',
-          'BarterScore Engine — Offline Field Valuation & Manual Generator'
+          'BarterScore Engine'
         );
         document.getElementById('uiAppSubtitle').textContent = uiText(
           'app_subtitle',
-          'Deterministic Physical Barter Reference & Exchange Calculator (Apache 2.0)'
+          'Offline Barter Valuation & Field Manual'
         );
         document.getElementById('btnPrintManual').textContent = uiText(
           'btn_print_manual',
@@ -1249,11 +1286,7 @@
 
         document.getElementById('labelLanguage').textContent = uiText(
           'label_language',
-          'Interface & Catalog Language (BCP 47)'
-        );
-        document.getElementById('localeFallbackHint').textContent = uiText(
-          'label_language_hint',
-          'Fallback Chain: Selected Locale → en-US → Technical ID'
+          'Language'
         );
         document.getElementById('labelScenario').textContent = uiText(
           'label_scenario',
@@ -1280,10 +1313,6 @@
         document.getElementById('simTitle').textContent = uiText(
           'sim_title',
           'Bilateral Barter Exchange & Divisibility Simulator'
-        );
-        document.getElementById('simSubtitle').textContent = uiText(
-          'sim_subtitle',
-          'Calculates exact parity ratios, real-time shelf-life depreciation, and atomic indivisibility alerts.'
         );
         document.getElementById('simOfferHeader').textContent = uiText(
           'sim_offer_header',
@@ -1324,27 +1353,27 @@
         );
         document.getElementById('kpiLabelRate').textContent = uiText(
           'sim_exchange_rate',
-          'Unit Parity Ratio (1 Offered : X Requested)'
+          'Unit Parity (1 : X)'
         );
         document.getElementById('kpiLabelOfferTotal').textContent = uiText(
           'sim_offer_total_score',
-          'Total Offered Value (You Deliver)'
+          'Total Offered Value'
         );
         document.getElementById('kpiLabelReqUnit').textContent = uiText(
           'sim_request_unit_score',
-          '1 Unit Value (Requested Item)'
+          'Requested Unit Value'
         );
         document.getElementById('kpiLabelExactQty').textContent = uiText(
           'sim_exact_quantity',
-          'Exact Qty to Receive (Requested Item)'
+          'Exact Qty to Receive'
         );
         document.getElementById('kpiLabelRecQty').textContent = uiText(
           'sim_recommended_quantity',
-          'Recommended Qty to Receive (Requested Item)'
+          'Recommended Qty'
         );
         document.getElementById('kpiLabelSubUnits').textContent = uiText(
           'sim_sub_units_equivalent',
-          'Total Portioned Amount to Receive (Requested Item)'
+          'Portioned Amount'
         );
 
         document.getElementById('tableSectionTitle').textContent = uiText(
@@ -1355,6 +1384,14 @@
           'table_search_placeholder',
           'Filter by item name, semantic ID, or functional tag...'
         );
+
+        var auditSummaryEl = document.getElementById('auditFooterSummary');
+        if (auditSummaryEl) {
+          auditSummaryEl.textContent = uiText(
+            'audit_footer_summary',
+            'Offline Audit Sources & Standards (USDA · WHO · IEC · ISO · Sphere)'
+          );
+        }
 
         // Print header
         document.getElementById('printBanner').textContent =
@@ -1561,40 +1598,42 @@
           formatNum(trade.request.executed_total_score || 0, 2) +
           ' pts)</span></div>';
 
-        // 6 KPI Cards + Explicit Item Sub-labels
+        // 6 KPI Cards + Concise Code Sub-labels
+        var offerCode = offerItem.short_code ? '[' + offerItem.short_code + ']' : itemName(offerItem.id);
+        var reqCode = requestItem.short_code ? '[' + requestItem.short_code + ']' : itemName(requestItem.id);
+
         document.getElementById('kpiValueRate').textContent = trade.is_executable
           ? '1 : ' + formatNum(trade.exchange_rate_1_to_x, 4)
           : '0';
         document.getElementById('kpiSubRate').textContent =
-          '1 un [' +
-          offerDisplayName +
-          '] = ' +
+          '1 ' +
+          offerCode +
+          ' = ' +
           (trade.is_executable ? formatNum(trade.exchange_rate_1_to_x, 4) : '0') +
-          ' un [' +
-          reqDisplayName +
-          ']';
+          ' ' +
+          reqCode;
 
         document.getElementById('kpiValueOfferTotal').textContent =
           formatNum(trade.offer.total_score, 2) + ' pts (' + formatFlexNum(trade.offer.quantity, 4) + ' un)';
         document.getElementById('kpiSubOfferTotal').textContent =
-          formatFlexNum(offerSubTotal, 2) + ' ' + offerMeasure + ' · ' + offerDisplayName;
+          formatFlexNum(offerSubTotal, 2) + ' ' + offerMeasure + ' · ' + offerCode;
 
         document.getElementById('kpiValueReqUnit').textContent = formatNum(trade.request.unit_score, 2) + ' pts';
         document.getElementById('kpiSubReqUnit').textContent =
-          '1 un (' + formatNum(requestItem.sub_units, 0) + ' ' + requestItem.unit_measure + ') · ' + reqDisplayName;
+          '1 un (' + formatNum(requestItem.sub_units, 0) + ' ' + requestItem.unit_measure + ') · ' + reqCode;
 
         document.getElementById('kpiValueExactQty').textContent = Number.isFinite(trade.request.exact_quantity)
           ? formatNum(trade.request.exact_quantity, 4) + ' un'
           : '∞';
-        document.getElementById('kpiSubExactQty').textContent = reqDisplayName;
+        document.getElementById('kpiSubExactQty').textContent = '';
 
         document.getElementById('kpiValueRecQty').textContent =
           formatFlexNum(trade.request.recommended_quantity, 4) + ' un';
-        document.getElementById('kpiSubRecQty').textContent = reqDisplayName;
+        document.getElementById('kpiSubRecQty').textContent = '';
 
         document.getElementById('kpiValueSubUnits').textContent =
           formatFlexNum(reqRecSub, 2) + ' ' + reqMeasure;
-        document.getElementById('kpiSubSubUnits').textContent = reqDisplayName;
+        document.getElementById('kpiSubSubUnits').textContent = '';
 
         var alertBox = document.getElementById('imbalanceAlertBox');
         var alertTitle = document.getElementById('imbalanceAlertTitle');
@@ -1602,7 +1641,14 @@
         var changeHint = document.getElementById('imbalanceChangeHint');
 
         var imb = trade.trade_imbalance;
-        if (!imb.has_imbalance) {
+        if (!trade.is_executable) {
+          alertBox.className = 'imbalance-alert deficit';
+          var zeroTargetName =
+            trade.reason === 'requested_item_expired_or_zero_value' ? reqDisplayName : offerDisplayName;
+          alertTitle.textContent = zeroTargetName + ' — 0 pts';
+          alertMsg.textContent = (imb && imb.message) || '';
+          changeHint.textContent = '';
+        } else if (!imb.has_imbalance) {
           alertBox.className = 'imbalance-alert balanced';
           alertTitle.textContent = uiText(
             'sim_imbalance_balanced',

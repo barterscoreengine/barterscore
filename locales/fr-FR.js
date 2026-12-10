@@ -101,14 +101,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — Évaluateur de Troc et Générateur de Manuel de Terrain',
-      app_subtitle: 'Référentiel Déterministe de Valeur Physique et Calculateur d’Échange Hors-Ligne (Apache 2.0)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: 'Évaluateur de Troc et Manuel Hors-Ligne',
       validator_status_ok: 'Audit du Validator : 100% Validé',
       validator_status_error: 'Audit du Validator : Erreurs de Schéma Détectées',
       validator_items_loaded: 'Articles Standardisés Chargés',
       validator_warnings: 'Avertissements',
       validator_errors: 'Erreurs',
-      label_language: 'Langue de l’Interface et du Catalogue (BCP 47)',
+      label_language: 'Langue',
       label_language_hint: 'Chaîne de Repli : Langue Sélectionnée → en-US → ID Technique',
       label_scenario: 'Scénario de Crise (Modificateur MEC)',
       btn_print_manual: 'Imprimer le Manuel Physique',
@@ -130,12 +130,12 @@
       sim_summary_deliver: 'Vous Remettez (Votre Offre) :',
       sim_summary_receive: 'Vous Recevez (Règlement Recommandé) :',
       sim_result_header: 'Parité Mathématique et Règlement de l’Échange',
-      sim_exchange_rate: 'Parité Unitaire (1 Offert : X Demandé)',
-      sim_offer_total_score: 'Valeur Totale de Votre Offre (Vous Remettez)',
-      sim_request_unit_score: 'Valeur d’Une Unité (Article Demandé)',
-      sim_exact_quantity: 'Qté Exacte à Recevoir (Article Demandé)',
-      sim_recommended_quantity: 'Qté Recommandée à Recevoir (Article Demandé)',
-      sim_sub_units_equivalent: 'Total Fractionné à Recevoir (Article Demandé)',
+      sim_exchange_rate: 'Parité Unitaire (1 : X)',
+      sim_offer_total_score: 'Valeur Totale Offerte',
+      sim_request_unit_score: 'Valeur Unitaire Demandée',
+      sim_exact_quantity: 'Qté Exacte à Recevoir',
+      sim_recommended_quantity: 'Qté Recommandée',
+      sim_sub_units_equivalent: 'Total Fractionné',
       sim_imbalance_balanced: 'Échange Équilibré : Aucune perte liée à l’indivisibilité.',
       sim_imbalance_surplus: 'VOUS DEVEZ LA MONNAIE À LA CONTREPARTIE (Vous Recevez Plus de Valeur par Indivisibilité)',
       sim_imbalance_deficit: 'LA CONTREPARTIE VOUS DOIT LA MONNAIE (Vous Remettez Plus de Valeur par Indivisibilité)',
@@ -184,7 +184,8 @@
       print_expiry_box_body: '• Protocole A (Péremption Proche) : >90j = 100% ; 31–90j = 75% (−1/4) ; 8–30j = 50% (Moitié de Valeur) ; 1–7j = 25% (1/4 de Valeur) ; 0j/Périmé = 0 pt (Refuser). • Protocole B (Proportionnel pour Longue Conservation >90j) : 50% de durée d’usine restante ≈ −10% sur le score ; 25% restant ≈ −20% (approche log10(V_rest+1) ÷ log10(V_nom+1)). • Services Essentiels (101–128) : V représente la durabilité du résultat ; utilisez toujours 100% (1,0x) du score imprimé pour un service complet.',
       print_checklist_box_title: 'Liste de Contrôle pour Poste de Troc et Kit Analogique Hors-Réseau',
       print_checklist_box_body: '• Kit Analogique Requis : Table A4 Paysage imprimée, Règle plate, Calculatrice de poche (ou crayon/papier) et Balance de précision 1 g / Éprouvette graduée 1 ml. • Règles de Sécurité : 1) Refusez tout emballage sous vide percé, boîte bombée/rouillée ou blister endommagé (0 pt) ; 2) Vérifiez que les deux parties lisent la même colonne de scénario ; 3) Appliquez la décote de 50% (<30 jours) avant de multiplier la quantité ; 4) Réglez toujours les soldes indivisibles en g/ml/un.',
-      print_change_table_title: 'Table de Consultation Rapide de Monnaie en Grammes / mL / Unités — Les 3 Scénarios de Crise (Col 8 Base | Col 9 Effondrement | Col 10 Reconstruction)'
+      print_change_table_title: 'Table de Consultation Rapide de Monnaie en Grammes / mL / Unités — Les 3 Scénarios de Crise (Col 8 Base | Col 9 Effondrement | Col 10 Reconstruction)',
+      audit_footer_summary: 'Sources Scientifiques et Normes Hors-Ligne (USDA · OMS · ANSM · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -512,7 +513,7 @@
         description: 'Combustible solide à haute densité énergétique brûlant sans fumée ni liquéfaction pour faire bouillir 500 mL d’eau.'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: 'Couverture de Survie Thermique Aluminisée (Polyéthylène Téréphtalate Mylar 210 x 130 cm) (1 Unité)',
+        name: 'Couverture de Survie Thermique Aluminisée (Polyéthylène Téréphtalate BoPET 210 x 130 cm) (1 Unité)',
         description: 'Réfléchit jusqu’à 90% du rayonnement thermique corporel pour prévenir l’hypothermie chez les blessés.'
       },
       tarp_polyethylene_waterproof_3x3m_unit: {
@@ -534,7 +535,7 @@
         description: 'Scie manuelle ultralégère pour la coupe rapide de bois de chauffage, perches d’abri, os ou tubes plastiques.'
       },
       tape_cloth_adhesive_waterproof_48mm_10m: {
-        name: 'Ruban Adhésif Toilé Imperméable Haute Résistance (Duct Tape) 48 mm x 10 m (1 Rouleau)',
+        name: 'Ruban Adhésif Toilé Imperméable Haute Résistance 48 mm x 10 m (1 Rouleau)',
         description: 'Bande adhésive armée enduite de polyéthylène pour le colmatage de bâches, chaussures, tuyaux et récipients.'
       },
       cord_nylon_kernmantle_550lb_10m: {

@@ -61,7 +61,7 @@
           'Maziwa ya unga ya watoto wachanga, vyakula vya dharura vilivyoshindiliwa na protini zilizokolezwa za kuokoa maisha.'
       },
       cat_spices_morale: {
-        name: 'Viungo, Vihifadhi na Bidhaa za Ari yaKisaikolojia',
+        name: 'Viungo, Vihifadhi na Bidhaa za Ari ya Kisaikolojia',
         description:
           'Chumvi yenye madini joto, sukari, vichocheo vya mfumo wa fahamu, vihifadhi asidi na bidhaa ndogondogo zenye mzunguko wa haraka.'
       },
@@ -116,15 +116,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — Kikokotoo cha Thamani ya Mbadilishano na Jenereta ya Mwongozo',
-      app_subtitle:
-        'Mfumo wa Kimahesabu wa Mbadilishano wa Bidhaa Muhimu na Huduma bila Mtandao (Leseni ya Apache 2.0)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: 'Kikokotoo cha Mbadilishano na Mwongozo',
       validator_status_ok: 'Ukaguzi wa Muundo (Schema): Umeidhinishwa 100%',
       validator_status_error: 'Ukaguzi wa Muundo: Hitilafu Zimegunduliwa kwenye Data',
       validator_items_loaded: 'Bidhaa na Huduma Rasmi Zilizopakiwa',
       validator_warnings: 'Maonyo',
       validator_errors: 'Hitilafu',
-      label_language: 'Lugha ya Kiolesura na Orodha (BCP 47)',
+      label_language: 'Lugha',
       label_language_hint: 'Mlolongo wa Mbadala: Lugha Iliyochaguliwa → en-US → Kitambulisho cha Kiufundi',
       label_scenario: 'Awamu ya Muktadha wa Dharura (MEC)',
       btn_print_manual: 'Chapisha Mwongozo wa Karatasi (A4)',
@@ -148,12 +147,12 @@
       sim_summary_deliver: 'Unakabidhi (Ofa Yako):',
       sim_summary_receive: 'Unapokea (Makabidhiano Yanayopendekezwa):',
       sim_result_header: 'Uwiano wa Mbadilishano na Makabidhiano Yaliyokokotolewa',
-      sim_exchange_rate: 'Uwiano wa Kipimo (1 Unachotoa : X Unavyopokea)',
-      sim_offer_total_score: 'Thamani ya Jumla Unayotoa (Unakabidhi)',
-      sim_request_unit_score: 'Thamani ya Kipimo 1 (Bidhaa Unayoomba)',
-      sim_exact_quantity: 'Kiasi Halisi cha Kupokea (Bidhaa Unayoomba)',
-      sim_recommended_quantity: 'Kiasi Kinachopendekezwa Kupokea (Bidhaa Unayoomba)',
-      sim_sub_units_equivalent: 'Jumla ya Vipimo Vidogo vya Kupokea (Bidhaa Unayoomba)',
+      sim_exchange_rate: 'Uwiano wa Kipimo (1 : X)',
+      sim_offer_total_score: 'Thamani ya Jumla ya Ofa',
+      sim_request_unit_score: 'Thamani ya Kipimo 1',
+      sim_exact_quantity: 'Kiasi Halisi cha Kupokea',
+      sim_recommended_quantity: 'Kiasi Kinachopendekezwa',
+      sim_sub_units_equivalent: 'Jumla ya Vipimo Vidogo',
       sim_imbalance_balanced: 'Makabidhiano Yaliyosawazishwa: Hakuna hasara ya kutogawanyika.',
       sim_imbalance_surplus: 'WEWE UNADAIWA CHENJI NA UPANDE WA PILI (Ziada ya Kutogawanyika Uliyopokea)',
       sim_imbalance_deficit: 'UPANDE WA PILI UNAWAJIBIKA KUKUPA CHENJI (Salio la Kutogawanyika Unalodai)',
@@ -221,7 +220,9 @@
       print_checklist_box_body:
         '• Vifaa Vinavyohitajika: Jedwali Lililochapishwa la A4, Rula Iliyonyooka, Kikokotoo cha Mfukoni (au kalamu/karatasi), na Mizani ya Jikoni ya 1 g / Kipimo cha Ujazo cha 1 ml. • Kanuni za Usalama: 1) Kataa mifuko iliyotoboka, makopo yaliyovimba/yenye kutu, au vifungashio vya dawa vilivyopasuka (0 pts); 2) Hakikisha pande zote mbili zinasoma kutoka safu wima moja ya muktadha; 3) Tumia punguzo la nusu thamani (<siku 30) kabla ya kuzidisha idadi; 4) Daima fidia chenji kwa g/ml/un.',
       print_change_table_title:
-        'Jedwali la Haraka la Chenji Ndogondogo — Miktadha Yote 3 ya Dharura (Safu 8 Msingi | Safu 9 Mporomoko | Safu 10 Ujenzi)'
+        'Jedwali la Haraka la Chenji Ndogondogo — Miktadha Yote 3 ya Dharura (Safu 8 Msingi | Safu 9 Mporomoko | Safu 10 Ujenzi)',
+      audit_footer_summary:
+        'Vyanzo vya Kisayansi na Viwango Bila Mtandao (USDA · WHO · KEML · KEBS · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -540,7 +541,7 @@
           'Dawa ya kuua vijidudu yenye uwezo wa kubaki hai kwenye ngozi na vidonda kwa muda mrefu (WHO EML, ATC D08AC02). 100 mL.'
       },
       gauze_sterile_compress_7_5cm_unit: {
-        name: ' Gozi Tasa ya Pamba ya Kufungia Kidonda (7.5 cm × 7.5 cm Pakiti 1)',
+        name: 'Gozi Tasa ya Pamba ya Kufungia Kidonda (7.5 cm × 7.5 cm Pakiti 1)',
         description:
           'Kitambaa tasa cha pamba (WHO IEHK 2017 / EN 14079) kwa ajili ya kufyonza damu na kufunika majeraha. Pakiti 1.'
       },
@@ -639,7 +640,7 @@
           'Kidonge cha mafuta magumu ya kupikia (NATO STANAG) kinachochemsha 500 mL za maji bila kutoa moshi unaoonekana. Kidonge 1 (14 g).'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: 'Blanketi la Dharura la Kuhifadhi Joto la Mwili (Aluminized Mylar — Kipimo 1)',
+        name: 'Blanketi la Dharura la Kuhifadhi Joto la Mwili (BoPET Yenye Alumini — Kipimo 1)',
         description:
           'Shuka jepesi lisilopitisha maji wala upepo linaloakisi >90% ya joto la mwili ili kuzuia baridi kali (hypothermia) na mshtuko. Kipimo 1.'
       },

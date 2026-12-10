@@ -101,14 +101,14 @@
     },
 
     ui: {
-      app_title: 'BarterScore Engine — Evaluador de Trueque y Generador de Manual de Campo',
-      app_subtitle: 'Referencia Determinista de Valor Físico y Calculadora de Intercambio Offline (Apache 2.0)',
+      app_title: 'BarterScore Engine',
+      app_subtitle: 'Evaluador de Trueque y Manual Offline',
       validator_status_ok: 'Auditoría del Validator: 100% Validado',
       validator_status_error: 'Auditoría del Validator: Errores de Esquema Detectados',
       validator_items_loaded: 'Artículos Estandarizados Cargados',
       validator_warnings: 'Advertencias',
       validator_errors: 'Errores',
-      label_language: 'Idioma de la Interfaz y Catálogo (BCP 47)',
+      label_language: 'Idioma',
       label_language_hint: 'Cadena de Respaldo: Idioma Seleccionado → en-US → ID Técnico',
       label_scenario: 'Escenario de Crisis (Modificador MEC)',
       btn_print_manual: 'Imprimir Manual Físico',
@@ -130,12 +130,12 @@
       sim_summary_deliver: 'Usted Entrega (Su Oferta):',
       sim_summary_receive: 'Usted Recibe (Liquidación Recomendada):',
       sim_result_header: 'Paridad Matemática y Liquidación del Intercambio',
-      sim_exchange_rate: 'Paridad Unitaria (1 Ofrecido : X Solicitado)',
-      sim_offer_total_score: 'Valor Total de Su Oferta (Usted Entrega)',
-      sim_request_unit_score: 'Valor de 1 Unidad (Artículo Solicitado)',
-      sim_exact_quantity: 'Cant. Exacta a Recibir (Artículo Solicitado)',
-      sim_recommended_quantity: 'Cant. Recomendada a Recibir (Artículo Solicitado)',
-      sim_sub_units_equivalent: 'Total Fraccionado a Recibir (Artículo Solicitado)',
+      sim_exchange_rate: 'Paridad Unitaria (1 : X)',
+      sim_offer_total_score: 'Valor Total de Su Oferta',
+      sim_request_unit_score: 'Valor Unitario Solicitado',
+      sim_exact_quantity: 'Cant. Exacta a Recibir',
+      sim_recommended_quantity: 'Cant. Recomendada',
+      sim_sub_units_equivalent: 'Total Fraccionado',
       sim_imbalance_balanced: 'Intercambio Equilibrado: Sin pérdida por indivisibilidad.',
       sim_imbalance_surplus: 'USTED DEBE CAMBIO A LA CONTRAPARTE (Usted Recibe Más Valor por Indivisibilidad)',
       sim_imbalance_deficit: 'LA CONTRAPARTE LE DEBE CAMBIO A USTED (Usted Entrega Más Valor por Indivisibilidad)',
@@ -184,7 +184,8 @@
       print_expiry_box_body: '• Protocolo A (Caducidad Próxima): >90d = 100%; 31–90d = 75% (−1/4); 8–30d = 50% (Mitad de Valor); 1–7d = 25% (1/4 de Valor); 0d/Caducado = 0 pts (Rechazar). • Protocolo B (Proporcional para Larga Duración >90d): 50% de vida útil de fábrica restante ≈ −10% en el score; 25% restante ≈ −20% (aproxima log10(V_rest+1) ÷ log10(V_nom+1)). • Servicios Esenciales (101–128): V es la durabilidad del servicio; use siempre el 100% (1,0x) del score impreso para servicios completos.',
       print_checklist_box_title: 'Lista de Verificación para Puestos de Trueque y Kit Analógico de Apagón',
       print_checklist_box_body: '• Kit Analógico Requerido: Tabla A4 Horizontal impresa, Regla recta, Calculadora de bolsillo (o lápiz/papel) y Báscula de 1 g / Probeta de 1 ml. • Reglas de Seguridad: 1) Rechace envases al vacío perforados, latas abombadas/oxidadas o blísteres rotos (0 pts); 2) Confirme que ambas partes leen la misma columna de escenario; 3) Aplique el descuento del 50% (<30 días) antes de multiplicar la cantidad; 4) Liquide siempre los restos indivisibles en g/ml/un.',
-      print_change_table_title: 'Tabla Lista de Consulta Rápida de Cambio en Gramos / mL / Unidades — Los 3 Escenarios de Crisis (Col 8 Base | Col 9 Colapso | Col 10 Reconstrucción)'
+      print_change_table_title: 'Tabla Lista de Consulta Rápida de Cambio en Gramos / mL / Unidades — Los 3 Escenarios de Crisis (Col 8 Base | Col 9 Colapso | Col 10 Reconstrucción)',
+      audit_footer_summary: 'Fuentes Científicas y Normas Offline (USDA · OMS · AEMPS · IEC · ISO · Sphere)'
     },
 
     items: {
@@ -512,7 +513,7 @@
         description: 'Combustible sólido de alta densidad energética que arde sin humo ni licuefacción para hervir 500 mL de agua.'
       },
       blanket_thermal_aluminized_mylar_unit: {
-        name: 'Manta Térmica de Emergencia Aluminizada (Polietileno Tereftalato Mylar 210 x 130 cm) (1 Unidad)',
+        name: 'Manta Térmica de Emergencia Aluminizada (Polietileno Tereftalato BoPET 210 x 130 cm) (1 Unidad)',
         description: 'Refleja hasta el 90% del calor radiante corporal para prevenir la hipotermia en heridos e intemperie.'
       },
       tarp_polyethylene_waterproof_3x3m_unit: {
