@@ -5,7 +5,7 @@ All notable changes to the **BarterScore Engine** project will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-11-09
+## [Unreleased]
 
 ### Added
 - **9th Canonical Taxonomy Category (`cat_essential_services`)**:
@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Hardened the technical reference footer in `manual_generator.html` for 100% offline-first operation by replacing external `https://` links with static regulatory identifier badges and adding a dedicated **`Essential Human Services & Specialized Labor (Items 101–128 — Method & Standards)`** section detailing the `EEB`, marginal `P`/`Vol`, and outcome durability (`V`) calibration methodology alongside all 28 service standards.
 - **Short Operational Radio/Paper Codes (`short_code` in `data/items_core.js`, `src/validator.js`, `src/barter_engine.js`, `manual_generator.html`, `index.d.ts`, `README.md`, `docs/README.*.md` & `docs/OFFLINE_MANUAL*.md`)**:
   - Added optional 2–4 character category-isolated alphanumeric `short_code` tickers across all 128 canonical items (`F01–F20` for staple foods, `N01–N05` for critical nutrition, `C01–C15` for condiments/spices/morale, `M01–M15` for essential medicines, `H01–H15` for trauma/hygiene, `W01–W10` for water/fire/shelter, `T01–T14` for tools/energy/comms, `V01–V06` for store of value/seeds, and `S01–S28` for essential human services) to streamline VHF/UHF radio transmissions and paper ledger entries during total blackout operations without cross-category numbering collisions, with duplicate-ticker schema validation (`Validator.validateDataset`), API exposure in `evaluateCatalog()` and `calculateChangeOptions()`, bold `[short_code]` badges across screen and `@media print` tables, and full documentation across all 8 localized `README` and `OFFLINE_MANUAL` guides.
+
+### Changed
+- **Hardened Crisis Scenario & MEC Management (`src/barter_engine.js`, `index.d.ts`)**:
+  - Isolated custom scenarios per `new BarterEngine()` instance, added `unregisterContextScenario(scenarioId)` (static and instance), included `'baseline'` in `getAvailableScenarios()`, aligned static `evaluateItem()` and `calculateTrade()` defaults with `setCrisisPhase()`, enabled simultaneous structured and flat tag keys in `contextModifiers`, protected built-in scenarios from overwrite, and enforced fail-fast validation on unknown scenario IDs and non-finite/negative multipliers.
+- **Expanded Multilingual Schema & Text Integrity Auditor (`src/validator.js`, `package.json`, `manual_generator.html`, `index.d.ts`)**:
+  - Upgraded `Validator.validateLocale` with `meta.code` auto-resolution, full section coverage (`meta`, `categories`, `scenarios`, `ui`, `{placeholder}` parity against `en-US`, and item `name` + `description`), Unicode separator-agnostic commercial brand detection (Latin, Cyrillic, Arabic, and locale-scoped trademark rules), foreign-script/homoglyph mixing checks, and text hygiene warnings; updated `npm test`, `npm run build`, and `npm run lint` to enforce 0 errors and 0 warnings across all 128 items and 8 locales.
+- **Streamlined Offline Field Interface & Collapsible Audit Footer (`manual_generator.html`, `locales/`)**:
+  - Reduced visual text density across `manual_generator.html` (concise header title/subtitle, compact non-printing validator banner, simplified language dropdown, cleaner simulator KPI labels using `[short_code]` tickers, and a collapsible `<details>` offline audit sources footer with discrete version/license line) and added the localized `ui.audit_footer_summary` key across all 8 `locales/*.js` packs while preserving legacy UI keys for SDK compatibility.
 
 ## [1.0.0] - 2026-11-05
 
